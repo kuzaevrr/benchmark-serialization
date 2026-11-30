@@ -9,13 +9,18 @@ import ram.ka.ru.model.User;
 import ram.ka.ru.model.UserFlatbuf;
 import ram.ka.ru.model.UserProto;
 
-final class BenchmarkCodec {
-    private final SerializationFormat format;
-    private final Object input;
-    private final long expected;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.HexFormat;
 
-    BenchmarkCodec(String name) {
-        User user = User.createTestUser();
+final class BenchmarkCodec {
+    static final int CORPUS_SIZE = 4096;
+
+    private final SerializationFormat format;
+    private final Object[] inputs = new Object[CORPUS_SIZE];
+    private final byte[][] payloads = new byte[CORPUS_SIZE][];
+
+    BenchmarkCodec(String name) throws Exception {
         format = switch (name) {
             case "JSON" -> new JsonFormat();
             case "XML" -> new XmlFormat();
@@ -23,12 +28,31 @@ final class BenchmarkCodec {
             case "FlatBuffers" -> new FlatbufFormat();
             default -> throw new IllegalArgumentException(name);
         };
-        input = format instanceof ProtobufFormat ? ProtobufFormat.toMessage(user) : user;
-        expected = readFields(user);
+        MessageDigest digest = MessageDigest.getInstance("SHA-256");
+        HexFormat hex = HexFormat.of();
+        for (int i = 0; i < CORPUS_SIZE; i++) {
+            // Use the same deterministic pseudorandom text in Go and Java.
+            String random = hex.formatHex(digest.digest(("benchmark-user:" + i).getBytes(StandardCharsets.US_ASCII)));
+            User user = new User(10000L + i, random.substring(0, 16), random.substring(16, 28) + "@example.com",
+                    new String[]{random.substring(28, 36), random.substring(36, 44), random.substring(44, 52)});
+            inputs[i] = format instanceof ProtobufFormat ? ProtobufFormat.toMessage(user) : user;
+            byte[] data = encode(i);
+            if (decodeAndRead(data) != readFields(user)) {
+                throw new IllegalStateException("Round trip failed for " + name + " at record " + i);
+            }
+            if (i > 0 && data.length != payloads[0].length) {
+                throw new IllegalStateException("Unexpected payload size for " + name + " at record " + i);
+            }
+            payloads[i] = data;
+        }
     }
 
-    byte[] encode() throws Exception {
-        return format.serialize(input);
+    byte[] encode(int index) throws Exception {
+        return format.serialize(inputs[index]);
+    }
+
+    byte[] payload(int index) {
+        return payloads[index];
     }
 
     long decodeAndRead(byte[] data) throws Exception {
@@ -50,14 +74,6 @@ final class BenchmarkCodec {
             }
             default -> throw new IllegalStateException("Unexpected decoded object");
         };
-    }
-
-    byte[] prepare() throws Exception {
-        byte[] data = encode();
-        if (decodeAndRead(data) != expected) {
-            throw new IllegalStateException("Round trip failed for " + format.getFormatName());
-        }
-        return data;
     }
 
     private static long readFields(User user) {

@@ -13,6 +13,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.Arrays;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 
 @State(Scope.Benchmark)
 @BenchmarkMode(Mode.AverageTime)
@@ -31,12 +32,13 @@ public class JMHHttpBenchmark {
     private HttpServer server;
     private HttpClient client;
     private HttpRequest request;
-    private byte[] payload;
+    private final AtomicInteger next = new AtomicInteger();
+    private int payloadSize;
 
     @Setup
     public void setup() throws Exception {
         BenchmarkCodec codec = new BenchmarkCodec(format);
-        payload = codec.prepare();
+        payloadSize = codec.payload(0).length;
         server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         server.createContext("/user", exchange -> serve(exchange, codec));
         server.start();
@@ -49,9 +51,11 @@ public class JMHHttpBenchmark {
                     .timeout(Duration.ofSeconds(5))
                     .GET()
                     .build();
-            var response = client.send(request, HttpResponse.BodyHandlers.ofByteArray());
-            if (response.statusCode() != 200 || !Arrays.equals(response.body(), payload)) {
-                throw new IllegalStateException("Unexpected HTTP response");
+            for (int i = 0; i < 2; i++) {
+                var response = client.send(request, HttpResponse.BodyHandlers.ofByteArray());
+                if (response.statusCode() != 200 || !Arrays.equals(response.body(), codec.payload(i))) {
+                    throw new IllegalStateException("Unexpected HTTP response for record " + i);
+                }
             }
         } catch (Exception e) {
             tearDown();
@@ -63,11 +67,13 @@ public class JMHHttpBenchmark {
         try (exchange) {
             byte[] body;
             try {
-                body = encodePerRequest ? codec.encode() : payload;
+                int index = next.getAndIncrement() & (BenchmarkCodec.CORPUS_SIZE - 1);
+                body = encodePerRequest ? codec.encode(index) : codec.payload(index);
             } catch (Exception e) {
                 exchange.sendResponseHeaders(500, -1);
                 return;
             }
+            exchange.getResponseHeaders().set("Cache-Control", "no-store");
             exchange.getResponseHeaders().set("Content-Type", "application/octet-stream");
             exchange.sendResponseHeaders(200, body.length);
             exchange.getResponseBody().write(body);
@@ -78,7 +84,7 @@ public class JMHHttpBenchmark {
     public int getUser() throws IOException, InterruptedException {
         var response = client.send(request, HttpResponse.BodyHandlers.discarding());
         int status = response.statusCode();
-        if (status != 200 || response.headers().firstValueAsLong("Content-Length").orElse(-1) != payload.length) {
+        if (status != 200 || response.headers().firstValueAsLong("Content-Length").orElse(-1) != payloadSize) {
             throw new IllegalStateException("Unexpected HTTP response: " + status);
         }
         return status;

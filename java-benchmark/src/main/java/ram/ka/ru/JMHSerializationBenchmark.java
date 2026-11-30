@@ -16,26 +16,31 @@ public class JMHSerializationBenchmark {
     public String format;
 
     private BenchmarkCodec codec;
-    private byte[] payload;
+    private int index;
 
     @Setup
     public void setup() throws Exception {
         codec = new BenchmarkCodec(format);
-        payload = codec.prepare();
     }
 
     @Benchmark
     public byte[] encode() throws Exception {
-        return codec.encode();
+        return codec.encode(nextIndex());
     }
 
     @Benchmark
     public long decodeAndRead() throws Exception {
-        return codec.decodeAndRead(payload);
+        return codec.decodeAndRead(codec.payload(nextIndex()));
     }
 
     @Benchmark
     public long roundTrip() throws Exception {
-        return codec.decodeAndRead(codec.encode());
+        return codec.decodeAndRead(codec.encode(nextIndex()));
+    }
+
+    private int nextIndex() {
+        int current = index;
+        index = (index + 1) % BenchmarkCodec.CORPUS_SIZE;
+        return current;
     }
 }

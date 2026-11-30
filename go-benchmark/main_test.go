@@ -1,30 +1,37 @@
 package main
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"slices"
+	"strconv"
 	"testing"
 
 	"go-benchmark/format"
 	"go-benchmark/model"
 )
 
+const corpusSize = 4096
+
 type codecCase struct {
 	format.SerializationFormat
-	input    any
+	input    func(*model.User) any
 	read     func([]byte) (int64, error)
-	validate func(testing.TB, []byte)
+	validate func(testing.TB, *model.User, []byte)
 }
 
 func codecCases() []codecCase {
-	user := model.NewTestUser()
-	proto := &model.UserProto{Id: user.ID, Name: user.Name, Email: user.Email, Tags: user.Tags}
+	userInput := func(user *model.User) any { return user }
+	protoInput := func(user *model.User) any {
+		return &model.UserProto{Id: user.ID, Name: user.Name, Email: user.Email, Tags: user.Tags}
+	}
 
 	standard := func(codec format.SerializationFormat) codecCase {
-		return codecCase{codec, user, func(data []byte) (int64, error) {
+		return codecCase{codec, userInput, func(data []byte) (int64, error) {
 			var decoded model.User
 			err := codec.Deserialize(data, &decoded)
 			return readFields(decoded.ID, decoded.Name, decoded.Email, decoded.Tags), err
-		}, func(t testing.TB, data []byte) {
+		}, func(t testing.TB, user *model.User, data []byte) {
 			var decoded model.User
 			if err := codec.Deserialize(data, &decoded); err != nil {
 				t.Fatal(err)
@@ -38,18 +45,18 @@ func codecCases() []codecCase {
 	return []codecCase{
 		standard(&format.JsonFormat{}),
 		standard(&format.XmlFormat{}),
-		{protobuf, proto, func(data []byte) (int64, error) {
+		{protobuf, protoInput, func(data []byte) (int64, error) {
 			var decoded model.UserProto
 			err := protobuf.Deserialize(data, &decoded)
 			return readFields(decoded.Id, decoded.Name, decoded.Email, decoded.Tags), err
-		}, func(t testing.TB, data []byte) {
+		}, func(t testing.TB, user *model.User, data []byte) {
 			var decoded model.UserProto
 			if err := protobuf.Deserialize(data, &decoded); err != nil {
 				t.Fatal(err)
 			}
 			checkUser(t, user, decoded.Id, decoded.Name, decoded.Email, decoded.Tags)
 		}},
-		{flatbuffers, user, func(data []byte) (int64, error) {
+		{flatbuffers, userInput, func(data []byte) (int64, error) {
 			var decoded model.UserFlatbuf
 			err := flatbuffers.Deserialize(data, &decoded)
 			value := decoded.Id() + int64(len(decoded.Name())+len(decoded.Email()))
@@ -57,7 +64,7 @@ func codecCases() []codecCase {
 				value += int64(len(decoded.Tags(i)))
 			}
 			return value, err
-		}, func(t testing.TB, data []byte) {
+		}, func(t testing.TB, user *model.User, data []byte) {
 			var decoded model.UserFlatbuf
 			if err := flatbuffers.Deserialize(data, &decoded); err != nil {
 				t.Fatal(err)
@@ -86,14 +93,35 @@ func checkUser(t testing.TB, want *model.User, id int64, name, email string, tag
 	}
 }
 
-func (c codecCase) prepare(t testing.TB) []byte {
+type benchmarkRecord struct {
+	input   any
+	payload []byte
+}
+
+func (c codecCase) prepare(t testing.TB) []benchmarkRecord {
 	t.Helper()
-	data, err := c.Serialize(c.input)
-	if err != nil {
-		t.Fatal(err)
+	records := make([]benchmarkRecord, corpusSize)
+	for i := range records {
+		// Use the same deterministic pseudorandom text in Go and Java.
+		digest := sha256.Sum256([]byte("benchmark-user:" + strconv.Itoa(i)))
+		random := hex.EncodeToString(digest[:])
+		user := &model.User{
+			ID: 10000 + int64(i), Name: random[:16],
+			Email: random[16:28] + "@example.com",
+			Tags:  []string{random[28:36], random[36:44], random[44:52]},
+		}
+		input := c.input(user)
+		data, err := c.Serialize(input)
+		if err != nil {
+			t.Fatal(err)
+		}
+		c.validate(t, user, data)
+		if i > 0 && len(data) != len(records[0].payload) {
+			t.Fatalf("record %d: payload size %d, want %d", i, len(data), len(records[0].payload))
+		}
+		records[i] = benchmarkRecord{input: input, payload: data}
 	}
-	c.validate(t, data)
-	return data
+	return records
 }
 
 func TestRoundTrip(t *testing.T) {
@@ -107,29 +135,39 @@ func TestRoundTrip(t *testing.T) {
 func BenchmarkSerialization(b *testing.B) {
 	for _, codec := range codecCases() {
 		b.Run(codec.Name(), func(b *testing.B) {
-			data := codec.prepare(b)
+			records := codec.prepare(b)
+			payloadSize := float64(len(records[0].payload))
 			b.Run("Encode", func(b *testing.B) {
 				b.ReportAllocs()
+				index := 0
 				for b.Loop() {
-					if _, err := codec.Serialize(codec.input); err != nil {
+					record := records[index]
+					index = (index + 1) % corpusSize
+					if _, err := codec.Serialize(record.input); err != nil {
 						b.Fatal(err)
 					}
 				}
-				b.ReportMetric(float64(len(data)), "payload-B")
+				b.ReportMetric(payloadSize, "payload-B")
 			})
 			b.Run("DecodeAndRead", func(b *testing.B) {
 				b.ReportAllocs()
+				index := 0
 				for b.Loop() {
-					if value, err := codec.read(data); err != nil || value == 0 {
+					record := records[index]
+					index = (index + 1) % corpusSize
+					if value, err := codec.read(record.payload); err != nil || value == 0 {
 						b.Fatalf("read fields: value=%d, err=%v", value, err)
 					}
 				}
-				b.ReportMetric(float64(len(data)), "payload-B")
+				b.ReportMetric(payloadSize, "payload-B")
 			})
 			b.Run("RoundTrip", func(b *testing.B) {
 				b.ReportAllocs()
+				index := 0
 				for b.Loop() {
-					encoded, err := codec.Serialize(codec.input)
+					record := records[index]
+					index = (index + 1) % corpusSize
+					encoded, err := codec.Serialize(record.input)
 					if err != nil {
 						b.Fatal(err)
 					}
@@ -137,7 +175,7 @@ func BenchmarkSerialization(b *testing.B) {
 						b.Fatalf("read fields: value=%d, err=%v", value, err)
 					}
 				}
-				b.ReportMetric(float64(len(data)), "payload-B")
+				b.ReportMetric(payloadSize, "payload-B")
 			})
 		})
 	}

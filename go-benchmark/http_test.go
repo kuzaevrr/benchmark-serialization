@@ -6,6 +6,7 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -13,25 +14,29 @@ import (
 func BenchmarkHTTP(b *testing.B) {
 	for _, codec := range codecCases() {
 		b.Run(codec.Name(), func(b *testing.B) {
-			payload := codec.prepare(b)
+			records := codec.prepare(b)
 			b.Run("Preencoded", func(b *testing.B) {
-				benchmarkHTTP(b, payload, func() ([]byte, error) { return payload, nil })
+				benchmarkHTTP(b, records, func(record benchmarkRecord) ([]byte, error) { return record.payload, nil })
 			})
 			b.Run("EncodePerRequest", func(b *testing.B) {
-				benchmarkHTTP(b, payload, func() ([]byte, error) { return codec.Serialize(codec.input) })
+				benchmarkHTTP(b, records, func(record benchmarkRecord) ([]byte, error) { return codec.Serialize(record.input) })
 			})
 		})
 	}
 }
 
-func benchmarkHTTP(b *testing.B, expected []byte, encode func() ([]byte, error)) {
+func benchmarkHTTP(b *testing.B, records []benchmarkRecord, encode func(benchmarkRecord) ([]byte, error)) {
+	var next atomic.Uint64
+	expected := records[0].payload
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /user", func(w http.ResponseWriter, r *http.Request) {
-		payload, err := encode()
+		index := (next.Add(1) - 1) % corpusSize
+		payload, err := encode(records[index])
 		if err != nil {
 			http.Error(w, "encoding failed", http.StatusInternalServerError)
 			return
 		}
+		w.Header().Set("Cache-Control", "no-store")
 		w.Header().Set("Content-Type", "application/octet-stream")
 		_, _ = w.Write(payload)
 	})
@@ -46,15 +51,17 @@ func benchmarkHTTP(b *testing.B, expected []byte, encode func() ([]byte, error))
 	client.Timeout = 5 * time.Second
 	url := server.URL + "/user"
 
-	// Warm the connection and verify the response before starting the timer.
-	response, err := client.Get(url)
-	if err != nil {
-		b.Fatal(err)
-	}
-	body, err := io.ReadAll(response.Body)
-	response.Body.Close()
-	if err != nil || response.StatusCode != http.StatusOK || !bytes.Equal(body, expected) {
-		b.Fatalf("warmup response: status=%d, bytes=%d, err=%v", response.StatusCode, len(body), err)
+	// Warm the connection and verify that successive requests rotate the payload.
+	for _, record := range records[:2] {
+		response, err := client.Get(url)
+		if err != nil {
+			b.Fatal(err)
+		}
+		body, err := io.ReadAll(response.Body)
+		response.Body.Close()
+		if err != nil || response.StatusCode != http.StatusOK || !bytes.Equal(body, record.payload) {
+			b.Fatalf("warmup response: status=%d, bytes=%d, err=%v", response.StatusCode, len(body), err)
+		}
 	}
 
 	b.ReportAllocs()
