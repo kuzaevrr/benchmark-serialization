@@ -1,37 +1,39 @@
-# Исследовательский проект по изучению методов сериализации и дессериализации данных.
+# Бенчмарки сериализации в Go и Java
 
-## [java-benchmark](java-benchmark)
-Собирается командой 
+Проект измеряет JSON, XML, Protobuf и FlatBuffers на одном небольшом объекте пользователя с тремя тегами.
+
+- **Encode** измеряет получение массива байтов из подготовленного объекта. Сообщение Protobuf создаётся до замера в обеих реализациях.
+- **DecodeAndRead** измеряет декодирование и чтение ID и длины имени, email и каждого тега. Это включает работу с полями FlatBuffers после открытия представления. Go читает байтовые срезы, Java читает строки через API библиотеки.
+- **RoundTrip** измеряет кодирование, декодирование и чтение тех же полей.
+- **HTTP** измеряет полный `GET /user` по HTTP/1.1 через `127.0.0.1`. Один клиент последовательно отправляет запросы по повторно используемому соединению и дочитывает тело. В сценарии `Preencoded` сервер отдаёт готовые байты, в `EncodePerRequest` сериализует объект на каждый запрос. В Java сценарий задаёт параметр `encodePerRequest`. Замер включает клиент, сервер и TCP, поэтому его следует читать как задержку запроса на loopback. Форматы сравниваются внутри каждой реализации HTTP-стека.
+
+## Go 1.25+
+
 ```sh
-cd java-benchmark && ./run.sh build && cd ../
-```
-Бенчмарк запускается командой:
-```sh
-cd java-benchmark && ./run.sh jmh && cd ../
-```
-Генерация flatbuffers:
-```sh
-cd java-benchmark && ./generate_flatbuffers.sh && cd ../
-```
-Генерация protobuf:
-```sh
-cd java-benchmark && ./generate_protobuf.sh && cd ../
+(cd go-benchmark && go test ./...)
+./go-benchmark/run.sh bench
+./go-benchmark/run.sh http
 ```
 
-## [go-benchmark](go-benchmark)
-Собирается командой
+По умолчанию выполняется пять повторов. Вывод включает время, аллокации и размер тела в байтах (`payload-B`). Для короткого прогона добавьте `-count=1 -benchtime=100ms`.
+
+## Java 21 и Maven
+
 ```sh
-cd go-benchmark && ./run.sh deps && cd ../
+./java-benchmark/run.sh build
+./java-benchmark/run.sh jmh
+./java-benchmark/run.sh http
 ```
-Бенчмарк запускается командой:
+
+JMH по умолчанию использует три отдельных процесса, пять итераций прогрева и десять итераций измерения. Скрипты включают профилировщик GC. Для короткого прогона добавьте `-f 1 -wi 1 -w 100ms -i 1 -r 100ms -foe true`. Для пропускной способности добавьте `-bm thrpt -tu s`. Один поток генерации нагрузки не задаёт привязку к ядру.
+
+Для сравнения изменений запускайте одну и ту же команду на одной машине с одинаковыми версиями Go/JDK и настройками. Сохранённые `bench.txt` и `jmh-result.json` получены по прежней методике.
+
+## Генерация моделей
+
+Сборка использует модели, добавленные в репозиторий. После изменения схем обновите их с установленными `protoc`, `protoc-gen-go` и `flatc` соответствующих версий.
+
 ```sh
-cd go-benchmark && ./run.sh bench && cd ../
-```
-Генерация flatbuffers:
-```sh
-cd go-benchmark && ./generate_flatbuffers.sh && cd ../
-```
-Генерация protobuf:
-```sh
-cd go-benchmark && ./generate_protobuf.sh && cd ../
+./go-benchmark/run.sh generate
+(cd java-benchmark && ./generate_protobuf.sh && ./generate_flatbuffers.sh)
 ```

@@ -6,7 +6,11 @@ import ram.ka.ru.model.UserProto;
 public class ProtobufFormat implements SerializationFormat {
     @Override
     public byte[] serialize(Object obj) throws Exception {
-        User user = (User) obj;
+        UserProto.User message = obj instanceof UserProto.User proto ? proto : toMessage((User) obj);
+        return message.toByteArray();
+    }
+
+    public static UserProto.User toMessage(User user) {
         UserProto.User.Builder builder = UserProto.User.newBuilder()
                 .setId(user.getId())
                 .setName(user.getName())
@@ -14,7 +18,7 @@ public class ProtobufFormat implements SerializationFormat {
         for (String tag : user.getTags()) {
             builder.addTags(tag);
         }
-        return builder.build().toByteArray();
+        return builder.build();
     }
 
     @Override

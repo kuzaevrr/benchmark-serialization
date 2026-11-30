@@ -1,27 +1,22 @@
 #!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
 
-# Запуск микробенчмарков JMH
-run_jmh() {
-    echo "Running JMH benchmarks..."
-       java  -jar target/java-benchmark.jar ".*JMHSerializationBenchmark.*" -prof gc -rf json -rff jmh-result.json
-}
+command=${1:-}
+if (( $# )); then shift; fi
 
-
-# Сборка проекта
-build() {
-    mvn clean package
-}
-
-case "$1" in
-    build)
-        build
-        ;;
-    jmh)
-        build
-        run_jmh
+case "$command" in
+    build) mvn clean package "$@" ;;
+    jmh|http)
+        mvn clean package
+        benchmark=JMHSerializationBenchmark
+        if [[ "$command" == http ]]; then benchmark=JMHHttpBenchmark; fi
+        java_cmd=java
+        if [[ -n "${JAVA_HOME:-}" ]]; then java_cmd="$JAVA_HOME/bin/java"; fi
+        "$java_cmd" -jar target/java-benchmark.jar ".*${benchmark}.*" -prof gc "$@"
         ;;
     *)
-        echo "Usage: $0 {build|jmh <format>}"
-        echo "Formats: json, xml, protobuf, flatbuffers"
+        echo "Usage: $0 {build|jmh|http} [arguments]" >&2
         exit 1
+        ;;
 esac

@@ -1,14 +1,15 @@
 package format
 
 import (
-	"github.com/google/flatbuffers/go"
 	"go-benchmark/model"
+
+	"github.com/google/flatbuffers/go"
 )
 
 type FlatbufFormat struct{}
 
 func (f *FlatbufFormat) Serialize(v interface{}) ([]byte, error) {
-	userModel := v.(*model.User) // наша модель
+	userModel := v.(*model.User)
 	builder := flatbuffers.NewBuilder(1024)
 
 	nameOffset := builder.CreateString(userModel.Name)
@@ -36,8 +37,9 @@ func (f *FlatbufFormat) Serialize(v interface{}) ([]byte, error) {
 }
 
 func (f *FlatbufFormat) Deserialize(data []byte, v interface{}) error {
-	userFB := model.GetRootAsUserFlatbuf(data, 0)
-	v = userFB
+	user := v.(*model.UserFlatbuf)
+	root := flatbuffers.GetUOffsetT(data)
+	user.Init(data, root)
 
 	return nil
 }

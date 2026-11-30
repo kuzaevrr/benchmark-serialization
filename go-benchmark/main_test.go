@@ -1,128 +1,144 @@
 package main
 
 import (
+	"slices"
+	"testing"
+
 	"go-benchmark/format"
 	"go-benchmark/model"
-	"testing"
 )
 
-var (
-	testUserModel = model.NewTestUser()
-
-	testUserProto = &model.UserProto{
-		Id:    testUserModel.ID,
-		Name:  testUserModel.Name,
-		Email: testUserModel.Email,
-		Tags:  testUserModel.Tags,
-	}
-
-	jsonFormat     = &format.JsonFormat{}
-	xmlFormat      = &format.XmlFormat{}
-	protobufFormat = &format.ProtobufFormat{}
-	flatbufFormat  = &format.FlatbufFormat{}
-
-	// предварительно сериализованные данные
-	jsonData, _    = jsonFormat.Serialize(testUserModel)
-	xmlData, _     = xmlFormat.Serialize(testUserModel)
-	protoData, _   = protobufFormat.Serialize(testUserProto)
-	flatbufData, _ = flatbufFormat.Serialize(testUserModel)
-)
-
-// ---------- Сериализация ----------
-func BenchmarkSerializeJSON(b *testing.B) {
-	for i := 0; i < b.N; i++ {
-		_, _ = jsonFormat.Serialize(testUserModel)
-	}
-	b.ReportMetric(float64(b.N)/b.Elapsed().Seconds(), "ops/s")
+type codecCase struct {
+	format.SerializationFormat
+	input    any
+	read     func([]byte) (int64, error)
+	validate func(testing.TB, []byte)
 }
 
-func BenchmarkSerializeXML(b *testing.B) {
-	for i := 0; i < b.N; i++ {
-		_, _ = xmlFormat.Serialize(testUserModel)
+func codecCases() []codecCase {
+	user := model.NewTestUser()
+	proto := &model.UserProto{Id: user.ID, Name: user.Name, Email: user.Email, Tags: user.Tags}
+
+	standard := func(codec format.SerializationFormat) codecCase {
+		return codecCase{codec, user, func(data []byte) (int64, error) {
+			var decoded model.User
+			err := codec.Deserialize(data, &decoded)
+			return readFields(decoded.ID, decoded.Name, decoded.Email, decoded.Tags), err
+		}, func(t testing.TB, data []byte) {
+			var decoded model.User
+			if err := codec.Deserialize(data, &decoded); err != nil {
+				t.Fatal(err)
+			}
+			checkUser(t, user, decoded.ID, decoded.Name, decoded.Email, decoded.Tags)
+		}}
 	}
-	b.ReportMetric(float64(b.N)/b.Elapsed().Seconds(), "ops/s")
+
+	protobuf := &format.ProtobufFormat{}
+	flatbuffers := &format.FlatbufFormat{}
+	return []codecCase{
+		standard(&format.JsonFormat{}),
+		standard(&format.XmlFormat{}),
+		{protobuf, proto, func(data []byte) (int64, error) {
+			var decoded model.UserProto
+			err := protobuf.Deserialize(data, &decoded)
+			return readFields(decoded.Id, decoded.Name, decoded.Email, decoded.Tags), err
+		}, func(t testing.TB, data []byte) {
+			var decoded model.UserProto
+			if err := protobuf.Deserialize(data, &decoded); err != nil {
+				t.Fatal(err)
+			}
+			checkUser(t, user, decoded.Id, decoded.Name, decoded.Email, decoded.Tags)
+		}},
+		{flatbuffers, user, func(data []byte) (int64, error) {
+			var decoded model.UserFlatbuf
+			err := flatbuffers.Deserialize(data, &decoded)
+			value := decoded.Id() + int64(len(decoded.Name())+len(decoded.Email()))
+			for i := 0; i < decoded.TagsLength(); i++ {
+				value += int64(len(decoded.Tags(i)))
+			}
+			return value, err
+		}, func(t testing.TB, data []byte) {
+			var decoded model.UserFlatbuf
+			if err := flatbuffers.Deserialize(data, &decoded); err != nil {
+				t.Fatal(err)
+			}
+			tags := make([]string, decoded.TagsLength())
+			for i := range tags {
+				tags[i] = string(decoded.Tags(i))
+			}
+			checkUser(t, user, decoded.Id(), string(decoded.Name()), string(decoded.Email()), tags)
+		}},
+	}
 }
 
-func BenchmarkSerializeProtobuf(b *testing.B) {
-	for i := 0; i < b.N; i++ {
-		_, _ = protobufFormat.Serialize(testUserProto)
+func readFields(id int64, name, email string, tags []string) int64 {
+	value := id + int64(len(name)+len(email))
+	for _, tag := range tags {
+		value += int64(len(tag))
 	}
-	b.ReportMetric(float64(b.N)/b.Elapsed().Seconds(), "ops/s")
+	return value
 }
 
-func BenchmarkSerializeFlatbuffers(b *testing.B) {
-	for i := 0; i < b.N; i++ {
-		_, _ = flatbufFormat.Serialize(testUserModel)
+func checkUser(t testing.TB, want *model.User, id int64, name, email string, tags []string) {
+	t.Helper()
+	if id != want.ID || name != want.Name || email != want.Email || !slices.Equal(tags, want.Tags) {
+		t.Fatalf("round trip: got {%d %q %q %q}, want %+v", id, name, email, tags, want)
 	}
-	b.ReportMetric(float64(b.N)/b.Elapsed().Seconds(), "ops/s")
 }
 
-// ---------- Десериализация ----------
-func BenchmarkDeserializeJSON(b *testing.B) {
-	var user model.User
-	for i := 0; i < b.N; i++ {
-		_ = jsonFormat.Deserialize(jsonData, &user)
+func (c codecCase) prepare(t testing.TB) []byte {
+	t.Helper()
+	data, err := c.Serialize(c.input)
+	if err != nil {
+		t.Fatal(err)
 	}
-	b.ReportMetric(float64(b.N)/b.Elapsed().Seconds(), "ops/s")
+	c.validate(t, data)
+	return data
 }
 
-func BenchmarkDeserializeXML(b *testing.B) {
-	var user model.User
-	for i := 0; i < b.N; i++ {
-		_ = xmlFormat.Deserialize(xmlData, &user)
+func TestRoundTrip(t *testing.T) {
+	for _, codec := range codecCases() {
+		t.Run(codec.Name(), func(t *testing.T) {
+			codec.prepare(t)
+		})
 	}
-	b.ReportMetric(float64(b.N)/b.Elapsed().Seconds(), "ops/s")
 }
 
-func BenchmarkDeserializeProtobuf(b *testing.B) {
-	var user model.UserProto
-	for i := 0; i < b.N; i++ {
-		_ = protobufFormat.Deserialize(protoData, &user)
+func BenchmarkSerialization(b *testing.B) {
+	for _, codec := range codecCases() {
+		b.Run(codec.Name(), func(b *testing.B) {
+			data := codec.prepare(b)
+			b.Run("Encode", func(b *testing.B) {
+				b.ReportAllocs()
+				for b.Loop() {
+					if _, err := codec.Serialize(codec.input); err != nil {
+						b.Fatal(err)
+					}
+				}
+				b.ReportMetric(float64(len(data)), "payload-B")
+			})
+			b.Run("DecodeAndRead", func(b *testing.B) {
+				b.ReportAllocs()
+				for b.Loop() {
+					if value, err := codec.read(data); err != nil || value == 0 {
+						b.Fatalf("read fields: value=%d, err=%v", value, err)
+					}
+				}
+				b.ReportMetric(float64(len(data)), "payload-B")
+			})
+			b.Run("RoundTrip", func(b *testing.B) {
+				b.ReportAllocs()
+				for b.Loop() {
+					encoded, err := codec.Serialize(codec.input)
+					if err != nil {
+						b.Fatal(err)
+					}
+					if value, err := codec.read(encoded); err != nil || value == 0 {
+						b.Fatalf("read fields: value=%d, err=%v", value, err)
+					}
+				}
+				b.ReportMetric(float64(len(data)), "payload-B")
+			})
+		})
 	}
-	b.ReportMetric(float64(b.N)/b.Elapsed().Seconds(), "ops/s")
-}
-
-func BenchmarkDeserializeFlatbuffers(b *testing.B) {
-	var user model.UserFlatbuf
-	for i := 0; i < b.N; i++ {
-		_ = flatbufFormat.Deserialize(flatbufData, &user)
-	}
-	b.ReportMetric(float64(b.N)/b.Elapsed().Seconds(), "ops/s")
-}
-
-// ---------- Полный цикл (Serialize + Deserialize) ----------
-func BenchmarkFullCycleJSON(b *testing.B) {
-	for i := 0; i < b.N; i++ {
-		data, _ := jsonFormat.Serialize(testUserModel)
-		var user model.User
-		_ = jsonFormat.Deserialize(data, &user)
-	}
-	b.ReportMetric(float64(b.N)/b.Elapsed().Seconds(), "ops/s")
-}
-
-func BenchmarkFullCycleXML(b *testing.B) {
-	for i := 0; i < b.N; i++ {
-		data, _ := xmlFormat.Serialize(testUserModel)
-		var user model.User
-		_ = xmlFormat.Deserialize(data, &user)
-	}
-	b.ReportMetric(float64(b.N)/b.Elapsed().Seconds(), "ops/s")
-}
-
-func BenchmarkFullCycleProtobuf(b *testing.B) {
-	for i := 0; i < b.N; i++ {
-		data, _ := protobufFormat.Serialize(testUserProto)
-		var user model.UserProto
-		_ = protobufFormat.Deserialize(data, &user)
-	}
-	b.ReportMetric(float64(b.N)/b.Elapsed().Seconds(), "ops/s")
-}
-
-func BenchmarkFullCycleFlatbuffers(b *testing.B) {
-	for i := 0; i < b.N; i++ {
-		data, _ := flatbufFormat.Serialize(testUserModel)
-		var user model.UserFlatbuf
-		_ = flatbufFormat.Deserialize(data, &user)
-	}
-	b.ReportMetric(float64(b.N)/b.Elapsed().Seconds(), "ops/s")
 }
