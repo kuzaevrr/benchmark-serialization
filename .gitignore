@@ -1,3 +1,7 @@
 /java-benchmark/target/
+/go-benchmark/bench-http-latest.txt
+/java-benchmark/bench-http-latest.txt
+/go-benchmark/bench-latest.txt
+/java-benchmark/bench-latest.txt
 
 .idea

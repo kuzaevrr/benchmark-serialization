@@ -15,6 +15,7 @@ import java.util.HexFormat;
 
 final class BenchmarkCodec {
     static final int CORPUS_SIZE = 4096;
+    private static final int TAGS_PER_USER = 128;
 
     private final SerializationFormat format;
     private final Object[] inputs = new Object[CORPUS_SIZE];
@@ -32,9 +33,15 @@ final class BenchmarkCodec {
         HexFormat hex = HexFormat.of();
         for (int i = 0; i < CORPUS_SIZE; i++) {
             // Use the same deterministic pseudorandom text in Go and Java.
-            String random = hex.formatHex(digest.digest(("benchmark-user:" + i).getBytes(StandardCharsets.US_ASCII)));
+            String seed = "benchmark-user:" + i;
+            String random = hex.formatHex(digest.digest(seed.getBytes(StandardCharsets.US_ASCII)));
+            String[] tags = new String[TAGS_PER_USER];
+            for (int j = 0; j < tags.length; j++) {
+                byte[] tagDigest = digest.digest((seed + ":tag:" + j).getBytes(StandardCharsets.US_ASCII));
+                tags[j] = hex.formatHex(tagDigest, 0, 16);
+            }
             User user = new User(10000L + i, random.substring(0, 16), random.substring(16, 28) + "@example.com",
-                    new String[]{random.substring(28, 36), random.substring(36, 44), random.substring(44, 52)});
+                    tags);
             inputs[i] = format instanceof ProtobufFormat ? ProtobufFormat.toMessage(user) : user;
             byte[] data = encode(i);
             if (decodeAndRead(data) != readFields(user)) {

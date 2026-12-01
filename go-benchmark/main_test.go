@@ -12,6 +12,7 @@ import (
 )
 
 const corpusSize = 4096
+const tagsPerUser = 128
 
 type codecCase struct {
 	format.SerializationFormat
@@ -103,12 +104,18 @@ func (c codecCase) prepare(t testing.TB) []benchmarkRecord {
 	records := make([]benchmarkRecord, corpusSize)
 	for i := range records {
 		// Use the same deterministic pseudorandom text in Go and Java.
-		digest := sha256.Sum256([]byte("benchmark-user:" + strconv.Itoa(i)))
+		seed := "benchmark-user:" + strconv.Itoa(i)
+		digest := sha256.Sum256([]byte(seed))
 		random := hex.EncodeToString(digest[:])
+		tags := make([]string, tagsPerUser)
+		for j := range tags {
+			tagDigest := sha256.Sum256([]byte(seed + ":tag:" + strconv.Itoa(j)))
+			tags[j] = hex.EncodeToString(tagDigest[:16])
+		}
 		user := &model.User{
 			ID: 10000 + int64(i), Name: random[:16],
 			Email: random[16:28] + "@example.com",
-			Tags:  []string{random[28:36], random[36:44], random[44:52]},
+			Tags:  tags,
 		}
 		input := c.input(user)
 		data, err := c.Serialize(input)

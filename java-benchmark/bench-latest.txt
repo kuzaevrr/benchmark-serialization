@@ -1,0 +1,543 @@
+# JMH version: 1.37
+# VM version: JDK 21.0.11, OpenJDK 64-Bit Server VM, 21.0.11+10-LTS
+# VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: <none>
+# Measurement: 1 iterations, 100 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ram.ka.ru.JMHSerializationBenchmark.decodeAndRead
+# Parameters: (format = JSON)
+
+# Run progress: 0,00% complete, ETA 00:00:01
+# Fork: 1 of 1
+Iteration   1: 359,309 ns/op
+                 gc.alloc.rate:      1598,612 MB/sec
+                 gc.alloc.rate.norm: 1294,875 B/op
+                 gc.count:           3,000 counts
+                 gc.time:            3,000 ms
+
+
+
+Result "ram.ka.ru.JMHSerializationBenchmark.decodeAndRead":
+  359,309 ns/op
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.decodeAndRead:gc.alloc.rate":
+  1598,612 MB/sec
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.decodeAndRead:gc.alloc.rate.norm":
+  1294,875 B/op
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.decodeAndRead:gc.count":
+  3,000 counts
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.decodeAndRead:gc.time":
+  3,000 ms
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.11, OpenJDK 64-Bit Server VM, 21.0.11+10-LTS
+# VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: <none>
+# Measurement: 1 iterations, 100 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ram.ka.ru.JMHSerializationBenchmark.decodeAndRead
+# Parameters: (format = XML)
+
+# Run progress: 8,33% complete, ETA 00:00:04
+# Fork: 1 of 1
+Iteration   1: 1523,612 ns/op
+                 gc.alloc.rate:      1043,078 MB/sec
+                 gc.alloc.rate.norm: 4331,604 B/op
+                 gc.count:           3,000 counts
+                 gc.time:            3,000 ms
+
+
+
+Result "ram.ka.ru.JMHSerializationBenchmark.decodeAndRead":
+  1523,612 ns/op
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.decodeAndRead:gc.alloc.rate":
+  1043,078 MB/sec
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.decodeAndRead:gc.alloc.rate.norm":
+  4331,604 B/op
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.decodeAndRead:gc.count":
+  3,000 counts
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.decodeAndRead:gc.time":
+  3,000 ms
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.11, OpenJDK 64-Bit Server VM, 21.0.11+10-LTS
+# VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: <none>
+# Measurement: 1 iterations, 100 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ram.ka.ru.JMHSerializationBenchmark.decodeAndRead
+# Parameters: (format = Protobuf)
+
+# Run progress: 16,67% complete, ETA 00:00:03
+# Fork: 1 of 1
+Iteration   1: 158,666 ns/op
+                 gc.alloc.rate:      2324,179 MB/sec
+                 gc.alloc.rate.norm: 569,586 B/op
+                 gc.count:           3,000 counts
+                 gc.time:            2,000 ms
+
+
+
+Result "ram.ka.ru.JMHSerializationBenchmark.decodeAndRead":
+  158,666 ns/op
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.decodeAndRead:gc.alloc.rate":
+  2324,179 MB/sec
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.decodeAndRead:gc.alloc.rate.norm":
+  569,586 B/op
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.decodeAndRead:gc.count":
+  3,000 counts
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.decodeAndRead:gc.time":
+  2,000 ms
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.11, OpenJDK 64-Bit Server VM, 21.0.11+10-LTS
+# VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: <none>
+# Measurement: 1 iterations, 100 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ram.ka.ru.JMHSerializationBenchmark.decodeAndRead
+# Parameters: (format = FlatBuffers)
+
+# Run progress: 25,00% complete, ETA 00:00:03
+# Fork: 1 of 1
+Iteration   1: 94,496 ns/op
+                 gc.alloc.rate:      3737,581 MB/sec
+                 gc.alloc.rate.norm: 486,114 B/op
+                 gc.count:           3,000 counts
+                 gc.time:            2,000 ms
+
+
+
+Result "ram.ka.ru.JMHSerializationBenchmark.decodeAndRead":
+  94,496 ns/op
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.decodeAndRead:gc.alloc.rate":
+  3737,581 MB/sec
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.decodeAndRead:gc.alloc.rate.norm":
+  486,114 B/op
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.decodeAndRead:gc.count":
+  3,000 counts
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.decodeAndRead:gc.time":
+  2,000 ms
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.11, OpenJDK 64-Bit Server VM, 21.0.11+10-LTS
+# VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: <none>
+# Measurement: 1 iterations, 100 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ram.ka.ru.JMHSerializationBenchmark.encode
+# Parameters: (format = JSON)
+
+# Run progress: 33,33% complete, ETA 00:00:02
+# Fork: 1 of 1
+Iteration   1: 264,181 ns/op
+                 gc.alloc.rate:      1170,959 MB/sec
+                 gc.alloc.rate.norm: 704,098 B/op
+                 gc.count:           3,000 counts
+                 gc.time:            3,000 ms
+
+
+
+Result "ram.ka.ru.JMHSerializationBenchmark.encode":
+  264,181 ns/op
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.encode:gc.alloc.rate":
+  1170,959 MB/sec
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.encode:gc.alloc.rate.norm":
+  704,098 B/op
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.encode:gc.count":
+  3,000 counts
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.encode:gc.time":
+  3,000 ms
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.11, OpenJDK 64-Bit Server VM, 21.0.11+10-LTS
+# VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: <none>
+# Measurement: 1 iterations, 100 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ram.ka.ru.JMHSerializationBenchmark.encode
+# Parameters: (format = XML)
+
+# Run progress: 41,67% complete, ETA 00:00:02
+# Fork: 1 of 1
+Iteration   1: 747,778 ns/op
+                 gc.alloc.rate:      846,195 MB/sec
+                 gc.alloc.rate.norm: 1740,052 B/op
+                 gc.count:           3,000 counts
+                 gc.time:            3,000 ms
+
+
+
+Result "ram.ka.ru.JMHSerializationBenchmark.encode":
+  747,778 ns/op
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.encode:gc.alloc.rate":
+  846,195 MB/sec
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.encode:gc.alloc.rate.norm":
+  1740,052 B/op
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.encode:gc.count":
+  3,000 counts
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.encode:gc.time":
+  3,000 ms
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.11, OpenJDK 64-Bit Server VM, 21.0.11+10-LTS
+# VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: <none>
+# Measurement: 1 iterations, 100 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ram.ka.ru.JMHSerializationBenchmark.encode
+# Parameters: (format = Protobuf)
+
+# Run progress: 50,00% complete, ETA 00:00:02
+# Fork: 1 of 1
+Iteration   1: 77,625 ns/op
+                 gc.alloc.rate:      1225,303 MB/sec
+                 gc.alloc.rate.norm: 144,021 B/op
+                 gc.count:           3,000 counts
+                 gc.time:            2,000 ms
+
+
+
+Result "ram.ka.ru.JMHSerializationBenchmark.encode":
+  77,625 ns/op
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.encode:gc.alloc.rate":
+  1225,303 MB/sec
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.encode:gc.alloc.rate.norm":
+  144,021 B/op
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.encode:gc.count":
+  3,000 counts
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.encode:gc.time":
+  2,000 ms
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.11, OpenJDK 64-Bit Server VM, 21.0.11+10-LTS
+# VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: <none>
+# Measurement: 1 iterations, 100 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ram.ka.ru.JMHSerializationBenchmark.encode
+# Parameters: (format = FlatBuffers)
+
+# Run progress: 58,33% complete, ETA 00:00:01
+# Fork: 1 of 1
+Iteration   1: 272,901 ns/op
+                 gc.alloc.rate:      4049,030 MB/sec
+                 gc.alloc.rate.norm: 1513,662 B/op
+                 gc.count:           3,000 counts
+                 gc.time:            2,000 ms
+
+
+
+Result "ram.ka.ru.JMHSerializationBenchmark.encode":
+  272,901 ns/op
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.encode:gc.alloc.rate":
+  4049,030 MB/sec
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.encode:gc.alloc.rate.norm":
+  1513,662 B/op
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.encode:gc.count":
+  3,000 counts
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.encode:gc.time":
+  2,000 ms
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.11, OpenJDK 64-Bit Server VM, 21.0.11+10-LTS
+# VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: <none>
+# Measurement: 1 iterations, 100 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ram.ka.ru.JMHSerializationBenchmark.roundTrip
+# Parameters: (format = JSON)
+
+# Run progress: 66,67% complete, ETA 00:00:01
+# Fork: 1 of 1
+Iteration   1: 1057,825 ns/op
+                 gc.alloc.rate:      917,083 MB/sec
+                 gc.alloc.rate.norm: 2160,787 B/op
+                 gc.count:           3,000 counts
+                 gc.time:            3,000 ms
+
+
+
+Result "ram.ka.ru.JMHSerializationBenchmark.roundTrip":
+  1057,825 ns/op
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.roundTrip:gc.alloc.rate":
+  917,083 MB/sec
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.roundTrip:gc.alloc.rate.norm":
+  2160,787 B/op
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.roundTrip:gc.count":
+  3,000 counts
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.roundTrip:gc.time":
+  3,000 ms
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.11, OpenJDK 64-Bit Server VM, 21.0.11+10-LTS
+# VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: <none>
+# Measurement: 1 iterations, 100 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ram.ka.ru.JMHSerializationBenchmark.roundTrip
+# Parameters: (format = XML)
+
+# Run progress: 75,00% complete, ETA 00:00:01
+# Fork: 1 of 1
+Iteration   1: 3865,927 ns/op
+                 gc.alloc.rate:      642,727 MB/sec
+                 gc.alloc.rate.norm: 6762,128 B/op
+                 gc.count:           3,000 counts
+                 gc.time:            3,000 ms
+
+
+
+Result "ram.ka.ru.JMHSerializationBenchmark.roundTrip":
+  3865,927 ns/op
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.roundTrip:gc.alloc.rate":
+  642,727 MB/sec
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.roundTrip:gc.alloc.rate.norm":
+  6762,128 B/op
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.roundTrip:gc.count":
+  3,000 counts
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.roundTrip:gc.time":
+  3,000 ms
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.11, OpenJDK 64-Bit Server VM, 21.0.11+10-LTS
+# VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: <none>
+# Measurement: 1 iterations, 100 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ram.ka.ru.JMHSerializationBenchmark.roundTrip
+# Parameters: (format = Protobuf)
+
+# Run progress: 83,33% complete, ETA 00:00:00
+# Fork: 1 of 1
+Iteration   1: 233,927 ns/op
+                 gc.alloc.rate:      1865,458 MB/sec
+                 gc.alloc.rate.norm: 664,072 B/op
+                 gc.count:           3,000 counts
+                 gc.time:            2,000 ms
+
+
+
+Result "ram.ka.ru.JMHSerializationBenchmark.roundTrip":
+  233,927 ns/op
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.roundTrip:gc.alloc.rate":
+  1865,458 MB/sec
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.roundTrip:gc.alloc.rate.norm":
+  664,072 B/op
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.roundTrip:gc.count":
+  3,000 counts
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.roundTrip:gc.time":
+  2,000 ms
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.11, OpenJDK 64-Bit Server VM, 21.0.11+10-LTS
+# VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: <none>
+# Measurement: 1 iterations, 100 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ram.ka.ru.JMHSerializationBenchmark.roundTrip
+# Parameters: (format = FlatBuffers)
+
+# Run progress: 91,67% complete, ETA 00:00:00
+# Fork: 1 of 1
+Iteration   1: 422,416 ns/op
+                 gc.alloc.rate:      3422,379 MB/sec
+                 gc.alloc.rate.norm: 2016,498 B/op
+                 gc.count:           3,000 counts
+                 gc.time:            2,000 ms
+
+
+
+Result "ram.ka.ru.JMHSerializationBenchmark.roundTrip":
+  422,416 ns/op
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.roundTrip:gc.alloc.rate":
+  3422,379 MB/sec
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.roundTrip:gc.alloc.rate.norm":
+  2016,498 B/op
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.roundTrip:gc.count":
+  3,000 counts
+
+Secondary result "ram.ka.ru.JMHSerializationBenchmark.roundTrip:gc.time":
+  2,000 ms
+
+
+# Run complete. Total time: 00:00:04
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                                      (format)  Mode  Cnt     Score   Error   Units
+JMHSerializationBenchmark.decodeAndRead                            JSON  avgt        359,309           ns/op
+JMHSerializationBenchmark.decodeAndRead:gc.alloc.rate              JSON  avgt       1598,612          MB/sec
+JMHSerializationBenchmark.decodeAndRead:gc.alloc.rate.norm         JSON  avgt       1294,875            B/op
+JMHSerializationBenchmark.decodeAndRead:gc.count                   JSON  avgt          3,000          counts
+JMHSerializationBenchmark.decodeAndRead:gc.time                    JSON  avgt          3,000              ms
+JMHSerializationBenchmark.decodeAndRead                             XML  avgt       1523,612           ns/op
+JMHSerializationBenchmark.decodeAndRead:gc.alloc.rate               XML  avgt       1043,078          MB/sec
+JMHSerializationBenchmark.decodeAndRead:gc.alloc.rate.norm          XML  avgt       4331,604            B/op
+JMHSerializationBenchmark.decodeAndRead:gc.count                    XML  avgt          3,000          counts
+JMHSerializationBenchmark.decodeAndRead:gc.time                     XML  avgt          3,000              ms
+JMHSerializationBenchmark.decodeAndRead                        Protobuf  avgt        158,666           ns/op
+JMHSerializationBenchmark.decodeAndRead:gc.alloc.rate          Protobuf  avgt       2324,179          MB/sec
+JMHSerializationBenchmark.decodeAndRead:gc.alloc.rate.norm     Protobuf  avgt        569,586            B/op
+JMHSerializationBenchmark.decodeAndRead:gc.count               Protobuf  avgt          3,000          counts
+JMHSerializationBenchmark.decodeAndRead:gc.time                Protobuf  avgt          2,000              ms
+JMHSerializationBenchmark.decodeAndRead                     FlatBuffers  avgt         94,496           ns/op
+JMHSerializationBenchmark.decodeAndRead:gc.alloc.rate       FlatBuffers  avgt       3737,581          MB/sec
+JMHSerializationBenchmark.decodeAndRead:gc.alloc.rate.norm  FlatBuffers  avgt        486,114            B/op
+JMHSerializationBenchmark.decodeAndRead:gc.count            FlatBuffers  avgt          3,000          counts
+JMHSerializationBenchmark.decodeAndRead:gc.time             FlatBuffers  avgt          2,000              ms
+JMHSerializationBenchmark.encode                                   JSON  avgt        264,181           ns/op
+JMHSerializationBenchmark.encode:gc.alloc.rate                     JSON  avgt       1170,959          MB/sec
+JMHSerializationBenchmark.encode:gc.alloc.rate.norm                JSON  avgt        704,098            B/op
+JMHSerializationBenchmark.encode:gc.count                          JSON  avgt          3,000          counts
+JMHSerializationBenchmark.encode:gc.time                           JSON  avgt          3,000              ms
+JMHSerializationBenchmark.encode                                    XML  avgt        747,778           ns/op
+JMHSerializationBenchmark.encode:gc.alloc.rate                      XML  avgt        846,195          MB/sec
+JMHSerializationBenchmark.encode:gc.alloc.rate.norm                 XML  avgt       1740,052            B/op
+JMHSerializationBenchmark.encode:gc.count                           XML  avgt          3,000          counts
+JMHSerializationBenchmark.encode:gc.time                            XML  avgt          3,000              ms
+JMHSerializationBenchmark.encode                               Protobuf  avgt         77,625           ns/op
+JMHSerializationBenchmark.encode:gc.alloc.rate                 Protobuf  avgt       1225,303          MB/sec
+JMHSerializationBenchmark.encode:gc.alloc.rate.norm            Protobuf  avgt        144,021            B/op
+JMHSerializationBenchmark.encode:gc.count                      Protobuf  avgt          3,000          counts
+JMHSerializationBenchmark.encode:gc.time                       Protobuf  avgt          2,000              ms
+JMHSerializationBenchmark.encode                            FlatBuffers  avgt        272,901           ns/op
+JMHSerializationBenchmark.encode:gc.alloc.rate              FlatBuffers  avgt       4049,030          MB/sec
+JMHSerializationBenchmark.encode:gc.alloc.rate.norm         FlatBuffers  avgt       1513,662            B/op
+JMHSerializationBenchmark.encode:gc.count                   FlatBuffers  avgt          3,000          counts
+JMHSerializationBenchmark.encode:gc.time                    FlatBuffers  avgt          2,000              ms
+JMHSerializationBenchmark.roundTrip                                JSON  avgt       1057,825           ns/op
+JMHSerializationBenchmark.roundTrip:gc.alloc.rate                  JSON  avgt        917,083          MB/sec
+JMHSerializationBenchmark.roundTrip:gc.alloc.rate.norm             JSON  avgt       2160,787            B/op
+JMHSerializationBenchmark.roundTrip:gc.count                       JSON  avgt          3,000          counts
+JMHSerializationBenchmark.roundTrip:gc.time                        JSON  avgt          3,000              ms
+JMHSerializationBenchmark.roundTrip                                 XML  avgt       3865,927           ns/op
+JMHSerializationBenchmark.roundTrip:gc.alloc.rate                   XML  avgt        642,727          MB/sec
+JMHSerializationBenchmark.roundTrip:gc.alloc.rate.norm              XML  avgt       6762,128            B/op
+JMHSerializationBenchmark.roundTrip:gc.count                        XML  avgt          3,000          counts
+JMHSerializationBenchmark.roundTrip:gc.time                         XML  avgt          3,000              ms
+JMHSerializationBenchmark.roundTrip                            Protobuf  avgt        233,927           ns/op
+JMHSerializationBenchmark.roundTrip:gc.alloc.rate              Protobuf  avgt       1865,458          MB/sec
+JMHSerializationBenchmark.roundTrip:gc.alloc.rate.norm         Protobuf  avgt        664,072            B/op
+JMHSerializationBenchmark.roundTrip:gc.count                   Protobuf  avgt          3,000          counts
+JMHSerializationBenchmark.roundTrip:gc.time                    Protobuf  avgt          2,000              ms
+JMHSerializationBenchmark.roundTrip                         FlatBuffers  avgt        422,416           ns/op
+JMHSerializationBenchmark.roundTrip:gc.alloc.rate           FlatBuffers  avgt       3422,379          MB/sec
+JMHSerializationBenchmark.roundTrip:gc.alloc.rate.norm      FlatBuffers  avgt       2016,498            B/op
+JMHSerializationBenchmark.roundTrip:gc.count                FlatBuffers  avgt          3,000          counts
+JMHSerializationBenchmark.roundTrip:gc.time                 FlatBuffers  avgt          2,000              ms

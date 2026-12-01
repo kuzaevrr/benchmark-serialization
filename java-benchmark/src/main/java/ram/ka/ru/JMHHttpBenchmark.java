@@ -18,9 +18,9 @@ import java.util.concurrent.atomic.AtomicInteger;
 @State(Scope.Benchmark)
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(TimeUnit.MICROSECONDS)
-@Warmup(iterations = 5, time = 1)
-@Measurement(iterations = 10, time = 1)
-@Fork(3)
+@Warmup(iterations = 3, time = 2, timeUnit = TimeUnit.SECONDS)
+@Measurement(iterations = 3, time = 2, timeUnit = TimeUnit.SECONDS)
+@Fork(1)
 @Threads(1)
 public class JMHHttpBenchmark {
     @Param({"JSON", "XML", "Protobuf", "FlatBuffers"})
@@ -51,9 +51,8 @@ public class JMHHttpBenchmark {
                     .timeout(Duration.ofSeconds(5))
                     .GET()
                     .build();
-            for (int i = 0; i < 2; i++) {
-                var response = client.send(request, HttpResponse.BodyHandlers.ofByteArray());
-                if (response.statusCode() != 200 || !Arrays.equals(response.body(), codec.payload(i))) {
+            for (int i = 0; i < BenchmarkCodec.CORPUS_SIZE; i++) {
+                if (!Arrays.equals(getUser(), codec.payload(i))) {
                     throw new IllegalStateException("Unexpected HTTP response for record " + i);
                 }
             }
@@ -81,13 +80,14 @@ public class JMHHttpBenchmark {
     }
 
     @Benchmark
-    public int getUser() throws IOException, InterruptedException {
-        var response = client.send(request, HttpResponse.BodyHandlers.discarding());
-        int status = response.statusCode();
-        if (status != 200 || response.headers().firstValueAsLong("Content-Length").orElse(-1) != payloadSize) {
-            throw new IllegalStateException("Unexpected HTTP response: " + status);
+    public byte[] getUser() throws IOException, InterruptedException {
+        var response = client.send(request, HttpResponse.BodyHandlers.ofByteArray());
+        byte[] body = response.body();
+        if (response.statusCode() != 200 || body.length != payloadSize) {
+            throw new IllegalStateException("Unexpected HTTP response: status=" + response.statusCode()
+                    + ", bytes=" + body.length);
         }
-        return status;
+        return body;
     }
 
     @TearDown

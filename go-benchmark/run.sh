@@ -8,8 +8,12 @@ if (( $# )); then shift; fi
 case "$command" in
     deps) go mod download ;;
     generate) bash generate_protobuf.sh && bash generate_flatbuffers.sh ;;
-    bench) go test -run='^$' -bench='^BenchmarkSerialization$' -count=5 -benchmem "$@" ;;
-    http) go test -run='^$' -bench='^BenchmarkHTTP$' -count=5 -benchmem "$@" ;;
+    bench)
+        go test -run='^$' -bench='^BenchmarkSerialization$' -count=3 -benchtime=2s -benchmem "$@" 2>&1 | tee bench-latest.txt
+        ;;
+    http)
+        go test -run='^$' -bench='^BenchmarkHTTP$' -count=3 -benchtime=2s -benchmem "$@" 2>&1 | tee bench-http-latest.txt
+        ;;
     build) go test -run='^$' ./... ;;
     clean) rm -f bench.txt ;;
     *)

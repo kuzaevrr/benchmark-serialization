@@ -1,0 +1,42 @@
+goos: darwin
+goarch: arm64
+pkg: go-benchmark
+cpu: Apple M5 Pro
+BenchmarkSerialization/JSON/Encode-18  	14942881	       153.7 ns/op	       115.0 payload-B	     128 B/op	       1 allocs/op
+BenchmarkSerialization/JSON/Encode-18  	16102334	       162.2 ns/op	       115.0 payload-B	     128 B/op	       1 allocs/op
+BenchmarkSerialization/JSON/Encode-18  	14118349	       157.4 ns/op	       115.0 payload-B	     128 B/op	       1 allocs/op
+BenchmarkSerialization/JSON/DecodeAndRead-18         	 3044412	       791.6 ns/op	       115.0 payload-B	     472 B/op	      14 allocs/op
+BenchmarkSerialization/JSON/DecodeAndRead-18         	 2849695	       839.3 ns/op	       115.0 payload-B	     472 B/op	      14 allocs/op
+BenchmarkSerialization/JSON/DecodeAndRead-18         	 3025660	       795.1 ns/op	       115.0 payload-B	     472 B/op	      14 allocs/op
+BenchmarkSerialization/JSON/RoundTrip-18             	 2426360	       980.2 ns/op	       115.0 payload-B	     600 B/op	      15 allocs/op
+BenchmarkSerialization/JSON/RoundTrip-18             	 2388970	       991.3 ns/op	       115.0 payload-B	     600 B/op	      15 allocs/op
+BenchmarkSerialization/JSON/RoundTrip-18             	 2466504	       961.4 ns/op	       115.0 payload-B	     600 B/op	      15 allocs/op
+BenchmarkSerialization/XML/Encode-18                 	 1759233	      1384 ns/op	       158.0 payload-B	    4677 B/op	      10 allocs/op
+BenchmarkSerialization/XML/Encode-18                 	 1724350	      1407 ns/op	       158.0 payload-B	    4677 B/op	      10 allocs/op
+BenchmarkSerialization/XML/Encode-18                 	 1724000	      1402 ns/op	       158.0 payload-B	    4677 B/op	      10 allocs/op
+BenchmarkSerialization/XML/DecodeAndRead-18          	  776330	      3010 ns/op	       158.0 payload-B	    2912 B/op	      76 allocs/op
+BenchmarkSerialization/XML/DecodeAndRead-18          	  765775	      3076 ns/op	       158.0 payload-B	    2912 B/op	      76 allocs/op
+BenchmarkSerialization/XML/DecodeAndRead-18          	  800554	      2999 ns/op	       158.0 payload-B	    2912 B/op	      76 allocs/op
+BenchmarkSerialization/XML/RoundTrip-18              	  503868	      4720 ns/op	       158.0 payload-B	    7592 B/op	      86 allocs/op
+BenchmarkSerialization/XML/RoundTrip-18              	  512602	      4814 ns/op	       158.0 payload-B	    7592 B/op	      86 allocs/op
+BenchmarkSerialization/XML/RoundTrip-18              	  506175	      4863 ns/op	       158.0 payload-B	    7592 B/op	      86 allocs/op
+BenchmarkSerialization/Protobuf/Encode-18            	32622528	        71.28 ns/op	        77.00 payload-B	      80 B/op	       1 allocs/op
+BenchmarkSerialization/Protobuf/Encode-18            	33188976	        72.20 ns/op	        77.00 payload-B	      80 B/op	       1 allocs/op
+BenchmarkSerialization/Protobuf/Encode-18            	33025534	        73.27 ns/op	        77.00 payload-B	      80 B/op	       1 allocs/op
+BenchmarkSerialization/Protobuf/DecodeAndRead-18     	12565746	       194.5 ns/op	        77.00 payload-B	     288 B/op	       9 allocs/op
+BenchmarkSerialization/Protobuf/DecodeAndRead-18     	12565028	       191.1 ns/op	        77.00 payload-B	     288 B/op	       9 allocs/op
+BenchmarkSerialization/Protobuf/DecodeAndRead-18     	12172676	       194.6 ns/op	        77.00 payload-B	     288 B/op	       9 allocs/op
+BenchmarkSerialization/Protobuf/RoundTrip-18         	 8634786	       273.8 ns/op	        77.00 payload-B	     368 B/op	      10 allocs/op
+BenchmarkSerialization/Protobuf/RoundTrip-18         	 8792300	       275.5 ns/op	        77.00 payload-B	     368 B/op	      10 allocs/op
+BenchmarkSerialization/Protobuf/RoundTrip-18         	 8775716	       278.8 ns/op	        77.00 payload-B	     368 B/op	      10 allocs/op
+BenchmarkSerialization/FlatBuffers/Encode-18         	 8598958	       268.4 ns/op	       160.0 payload-B	    1104 B/op	       3 allocs/op
+BenchmarkSerialization/FlatBuffers/Encode-18         	 8121380	       268.2 ns/op	       160.0 payload-B	    1104 B/op	       3 allocs/op
+BenchmarkSerialization/FlatBuffers/Encode-18         	 9264676	       269.3 ns/op	       160.0 payload-B	    1104 B/op	       3 allocs/op
+BenchmarkSerialization/FlatBuffers/DecodeAndRead-18  	73864430	        31.97 ns/op	       160.0 payload-B	       0 B/op	       0 allocs/op
+BenchmarkSerialization/FlatBuffers/DecodeAndRead-18  	76955040	        31.61 ns/op	       160.0 payload-B	       0 B/op	       0 allocs/op
+BenchmarkSerialization/FlatBuffers/DecodeAndRead-18  	75166186	        31.85 ns/op	       160.0 payload-B	       0 B/op	       0 allocs/op
+BenchmarkSerialization/FlatBuffers/RoundTrip-18      	 7400514	       319.0 ns/op	       160.0 payload-B	    1104 B/op	       3 allocs/op
+BenchmarkSerialization/FlatBuffers/RoundTrip-18      	 7984092	       313.6 ns/op	       160.0 payload-B	    1104 B/op	       3 allocs/op
+BenchmarkSerialization/FlatBuffers/RoundTrip-18      	 7446285	       322.5 ns/op	       160.0 payload-B	    1104 B/op	       3 allocs/op
+PASS
+ok  	go-benchmark	86.574s

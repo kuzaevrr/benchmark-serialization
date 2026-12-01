@@ -6,6 +6,7 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"strconv"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -27,7 +28,8 @@ func BenchmarkHTTP(b *testing.B) {
 
 func benchmarkHTTP(b *testing.B, records []benchmarkRecord, encode func(benchmarkRecord) ([]byte, error)) {
 	var next atomic.Uint64
-	expected := records[0].payload
+	payloadSize := len(records[0].payload)
+	contentLength := strconv.Itoa(payloadSize)
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /user", func(w http.ResponseWriter, r *http.Request) {
 		index := (next.Add(1) - 1) % corpusSize
@@ -38,6 +40,7 @@ func benchmarkHTTP(b *testing.B, records []benchmarkRecord, encode func(benchmar
 		}
 		w.Header().Set("Cache-Control", "no-store")
 		w.Header().Set("Content-Type", "application/octet-stream")
+		w.Header().Set("Content-Length", contentLength)
 		_, _ = w.Write(payload)
 	})
 	listener, err := net.Listen("tcp4", "127.0.0.1:0")
@@ -51,30 +54,29 @@ func benchmarkHTTP(b *testing.B, records []benchmarkRecord, encode func(benchmar
 	client.Timeout = 5 * time.Second
 	url := server.URL + "/user"
 
-	// Warm the connection and verify that successive requests rotate the payload.
-	for _, record := range records[:2] {
+	getUser := func() []byte {
 		response, err := client.Get(url)
 		if err != nil {
 			b.Fatal(err)
 		}
 		body, err := io.ReadAll(response.Body)
 		response.Body.Close()
-		if err != nil || response.StatusCode != http.StatusOK || !bytes.Equal(body, record.payload) {
-			b.Fatalf("warmup response: status=%d, bytes=%d, err=%v", response.StatusCode, len(body), err)
+		if err != nil || response.StatusCode != http.StatusOK || len(body) != payloadSize {
+			b.Fatalf("response: status=%d, bytes=%d, err=%v", response.StatusCode, len(body), err)
+		}
+		return body
+	}
+
+	// Warm the connection and verify a full rotation before timing requests.
+	for i, record := range records {
+		if !bytes.Equal(getUser(), record.payload) {
+			b.Fatalf("unexpected HTTP response for record %d", i)
 		}
 	}
 
 	b.ReportAllocs()
 	for b.Loop() {
-		response, err := client.Get(url)
-		if err != nil {
-			b.Fatal(err)
-		}
-		size, err := io.Copy(io.Discard, response.Body)
-		response.Body.Close()
-		if err != nil || response.StatusCode != http.StatusOK || size != int64(len(expected)) {
-			b.Fatalf("response: status=%d, bytes=%d, err=%v", response.StatusCode, size, err)
-		}
+		getUser()
 	}
-	b.ReportMetric(float64(len(expected)), "payload-B")
+	b.ReportMetric(float64(payloadSize), "payload-B")
 }
