@@ -1,0 +1,2044 @@
+kuzaevrr@MacBook-Pro benchmark-serialization % ./java-benchmark/run.sh http
+[INFO] Scanning for projects...
+[INFO]
+[INFO] ------------------------< bench:java-benchmark >------------------------
+[INFO] Building java-benchmark 1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ java-benchmark ---
+[INFO] Deleting /Users/kuzaevrr/IdeaProjects/benchmark-serialization/java-benchmark/target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ java-benchmark ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ java-benchmark ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 11 source files with javac [debug target 21] to target/classes
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ java-benchmark ---
+[INFO] skip non existing resourceDirectory /Users/kuzaevrr/IdeaProjects/benchmark-serialization/java-benchmark/src/test/resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ java-benchmark ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO]
+[INFO] --- surefire:3.2.2:test (default-test) @ java-benchmark ---
+[INFO]
+[INFO] --- jar:3.3.0:jar (default-jar) @ java-benchmark ---
+[INFO] Building jar: /Users/kuzaevrr/IdeaProjects/benchmark-serialization/java-benchmark/target/java-benchmark-1.0.jar
+[INFO]
+[INFO] --- shade:3.5.0:shade (default) @ java-benchmark ---
+[INFO] Including org.openjdk.jmh:jmh-core:jar:1.37 in the shaded jar.
+[INFO] Including net.sf.jopt-simple:jopt-simple:jar:5.0.4 in the shaded jar.
+[INFO] Including org.apache.commons:commons-math3:jar:3.6.1 in the shaded jar.
+[INFO] Including com.fasterxml.jackson.core:jackson-databind:jar:2.15.2 in the shaded jar.
+[INFO] Including com.fasterxml.jackson.core:jackson-annotations:jar:2.15.2 in the shaded jar.
+[INFO] Including com.fasterxml.jackson.core:jackson-core:jar:2.15.2 in the shaded jar.
+[INFO] Including com.fasterxml.jackson.dataformat:jackson-dataformat-xml:jar:2.15.2 in the shaded jar.
+[INFO] Including org.codehaus.woodstox:stax2-api:jar:4.2.1 in the shaded jar.
+[INFO] Including com.fasterxml.woodstox:woodstox-core:jar:6.5.1 in the shaded jar.
+[INFO] Including com.google.protobuf:protobuf-java:jar:4.29.3 in the shaded jar.
+[INFO] Including com.google.flatbuffers:flatbuffers-java:jar:25.2.10 in the shaded jar.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] jackson-core-2.15.2.jar, jackson-databind-2.15.2.jar, jackson-dataformat-xml-2.15.2.jar define 1 overlapping classes:
+[WARNING]   - META-INF.versions.9.module-info
+[WARNING] jackson-core-2.15.2.jar, jackson-dataformat-xml-2.15.2.jar define 1 overlapping resource:
+[WARNING]   - META-INF/services/com.fasterxml.jackson.core.JsonFactory
+[WARNING] commons-math3-3.6.1.jar, flatbuffers-java-25.2.10.jar, jackson-annotations-2.15.2.jar, jackson-core-2.15.2.jar, jackson-databind-2.15.2.jar, jackson-dataformat-xml-2.15.2.jar, java-benchmark-1.0.jar, jmh-core-1.37.jar, jopt-simple-5.0.4.jar, protobuf-java-4.29.3.jar, stax2-api-4.2.1.jar, woodstox-core-6.5.1.jar define 1 overlapping resource:
+[WARNING]   - META-INF/MANIFEST.MF
+[WARNING] jackson-databind-2.15.2.jar, jackson-dataformat-xml-2.15.2.jar define 1 overlapping resource:
+[WARNING]   - META-INF/services/com.fasterxml.jackson.core.ObjectCodec
+[WARNING] jackson-annotations-2.15.2.jar, jackson-core-2.15.2.jar, jackson-databind-2.15.2.jar, jackson-dataformat-xml-2.15.2.jar, stax2-api-4.2.1.jar, woodstox-core-6.5.1.jar define 1 overlapping resource:
+[WARNING]   - META-INF/LICENSE
+[WARNING] jackson-annotations-2.15.2.jar, jackson-core-2.15.2.jar, jackson-databind-2.15.2.jar, jackson-dataformat-xml-2.15.2.jar define 1 overlapping resource:
+[WARNING]   - META-INF/NOTICE
+[WARNING] maven-shade-plugin has detected that some files are
+[WARNING] present in two or more JARs. When this happens, only one
+[WARNING] single version of the file is copied to the uber jar.
+[WARNING] Usually this is not harmful and you can skip these warnings,
+[WARNING] otherwise try to manually exclude artifacts based on
+[WARNING] mvn dependency:tree -Ddetail=true and the above output.
+[WARNING] See https://maven.apache.org/plugins/maven-shade-plugin/
+[INFO] Replacing /Users/kuzaevrr/IdeaProjects/benchmark-serialization/java-benchmark/target/java-benchmark.jar with /Users/kuzaevrr/IdeaProjects/benchmark-serialization/java-benchmark/target/java-benchmark-1.0-shaded.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.724 s
+[INFO] Finished at: 2026-12-02T00:56:56+05:00
+[INFO] ------------------------------------------------------------------------
+# JMH version: 1.37
+# VM version: JDK 21.0.11, OpenJDK 64-Bit Server VM, 21.0.11+10-LTS
+# VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ram.ka.ru.JMHHttpBenchmark.getUser
+# Parameters: (encodePerRequest = false, format = JSON)
+
+# Run progress: 0,00% complete, ETA 00:06:00
+# Fork: 1 of 3
+# Warmup Iteration   1: 168,311 us/op
+# Warmup Iteration   2: 129,500 us/op
+# Warmup Iteration   3: 93,843 us/op
+# Warmup Iteration   4: 92,192 us/op
+# Warmup Iteration   5: 92,274 us/op
+Iteration   1: 94,687 us/op
+                 gc.alloc.rate:      377,824 MB/sec
+                 gc.alloc.rate.norm: 37515,956 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   2: 96,325 us/op
+                 gc.alloc.rate:      371,332 MB/sec
+                 gc.alloc.rate.norm: 37509,748 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   3: 92,671 us/op
+                 gc.alloc.rate:      385,990 MB/sec
+                 gc.alloc.rate.norm: 37511,093 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   4: 94,523 us/op
+                 gc.alloc.rate:      378,409 MB/sec
+                 gc.alloc.rate.norm: 37509,759 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   5: 93,827 us/op
+                 gc.alloc.rate:      381,309 MB/sec
+                 gc.alloc.rate.norm: 37518,567 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   6: 92,554 us/op
+                 gc.alloc.rate:      386,450 MB/sec
+                 gc.alloc.rate.norm: 37508,235 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   7: 92,036 us/op
+                 gc.alloc.rate:      388,583 MB/sec
+                 gc.alloc.rate.norm: 37504,205 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   8: 95,555 us/op
+                 gc.alloc.rate:      374,282 MB/sec
+                 gc.alloc.rate.norm: 37504,767 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   9: 93,284 us/op
+                 gc.alloc.rate:      383,403 MB/sec
+                 gc.alloc.rate.norm: 37506,223 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration  10: 99,620 us/op
+                 gc.alloc.rate:      358,439 MB/sec
+                 gc.alloc.rate.norm: 37517,924 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+
+# Run progress: 4,17% complete, ETA 00:05:56
+# Fork: 2 of 3
+# Warmup Iteration   1: 148,568 us/op
+# Warmup Iteration   2: 111,536 us/op
+# Warmup Iteration   3: 99,841 us/op
+# Warmup Iteration   4: 93,158 us/op
+# Warmup Iteration   5: 94,423 us/op
+Iteration   1: 94,428 us/op
+                 gc.alloc.rate:      376,612 MB/sec
+                 gc.alloc.rate.norm: 37293,017 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   2: 93,143 us/op
+                 gc.alloc.rate:      381,770 MB/sec
+                 gc.alloc.rate.norm: 37290,152 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   3: 94,430 us/op
+                 gc.alloc.rate:      376,565 MB/sec
+                 gc.alloc.rate.norm: 37289,781 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   4: 98,322 us/op
+                 gc.alloc.rate:      361,679 MB/sec
+                 gc.alloc.rate.norm: 37291,756 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   5: 94,518 us/op
+                 gc.alloc.rate:      376,282 MB/sec
+                 gc.alloc.rate.norm: 37296,581 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   6: 94,731 us/op
+                 gc.alloc.rate:      375,353 MB/sec
+                 gc.alloc.rate.norm: 37288,148 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   7: 92,642 us/op
+                 gc.alloc.rate:      383,801 MB/sec
+                 gc.alloc.rate.norm: 37286,659 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   8: 93,748 us/op
+                 gc.alloc.rate:      379,259 MB/sec
+                 gc.alloc.rate.norm: 37285,241 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   9: 94,871 us/op
+                 gc.alloc.rate:      374,784 MB/sec
+                 gc.alloc.rate.norm: 37286,773 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration  10: 97,344 us/op
+                 gc.alloc.rate:      364,549 MB/sec
+                 gc.alloc.rate.norm: 37294,243 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+
+# Run progress: 8,33% complete, ETA 00:05:40
+# Fork: 3 of 3
+# Warmup Iteration   1: 168,565 us/op
+# Warmup Iteration   2: 120,841 us/op
+# Warmup Iteration   3: 94,857 us/op
+# Warmup Iteration   4: 94,830 us/op
+# Warmup Iteration   5: 93,357 us/op
+Iteration   1: 94,560 us/op
+                 gc.alloc.rate:      376,584 MB/sec
+                 gc.alloc.rate.norm: 37342,761 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   2: 95,054 us/op
+                 gc.alloc.rate:      374,653 MB/sec
+                 gc.alloc.rate.norm: 37345,503 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   3: 95,378 us/op
+                 gc.alloc.rate:      373,359 MB/sec
+                 gc.alloc.rate.norm: 37343,402 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   4: 94,132 us/op
+                 gc.alloc.rate:      378,290 MB/sec
+                 gc.alloc.rate.norm: 37342,221 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   5: 93,185 us/op
+                 gc.alloc.rate:      382,238 MB/sec
+                 gc.alloc.rate.norm: 37352,307 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   6: 93,893 us/op
+                 gc.alloc.rate:      379,258 MB/sec
+                 gc.alloc.rate.norm: 37343,257 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   7: 95,666 us/op
+                 gc.alloc.rate:      372,197 MB/sec
+                 gc.alloc.rate.norm: 37340,248 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   8: 94,641 us/op
+                 gc.alloc.rate:      376,199 MB/sec
+                 gc.alloc.rate.norm: 37340,066 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   9: 92,167 us/op
+                 gc.alloc.rate:      386,334 MB/sec
+                 gc.alloc.rate.norm: 37340,484 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration  10: 92,539 us/op
+                 gc.alloc.rate:      205,965 MB/sec
+                 gc.alloc.rate.norm: 20024,909 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+
+
+Result "ram.ka.ru.JMHHttpBenchmark.getUser":
+  94,482 ±(99.9%) 1,168 us/op [Average]
+  (min, avg, max) = (92,036, 94,482, 99,620), stdev = 1,748
+  CI (99.9%): [93,315, 95,650] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate":
+  371,392 ±(99.9%) 21,380 MB/sec [Average]
+  (min, avg, max) = (205,965, 371,392, 388,583), stdev = 32,000
+  CI (99.9%): [350,012, 392,771] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate.norm":
+  36804,133 ±(99.9%) 2118,267 B/op [Average]
+  (min, avg, max) = (20024,909, 36804,133, 37518,567), stdev = 3170,523
+  CI (99.9%): [34685,865, 38922,400] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.count":
+  27,000 ±(99.9%) 0,001 counts [Sum]
+  (min, avg, max) = (≈ 0, 0,900, 1,000), stdev = 0,305
+  CI (99.9%): [27,000, 27,000] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.time":
+  29,000 ±(99.9%) 0,001 ms [Sum]
+  (min, avg, max) = (≈ 0, 0,967, 2,000), stdev = 0,414
+  CI (99.9%): [29,000, 29,000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.11, OpenJDK 64-Bit Server VM, 21.0.11+10-LTS
+# VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ram.ka.ru.JMHHttpBenchmark.getUser
+# Parameters: (encodePerRequest = false, format = XML)
+
+# Run progress: 12,50% complete, ETA 00:05:24
+# Fork: 1 of 3
+# Warmup Iteration   1: 154,097 us/op
+# Warmup Iteration   2: 118,993 us/op
+# Warmup Iteration   3: 100,615 us/op
+# Warmup Iteration   4: 93,467 us/op
+# Warmup Iteration   5: 92,407 us/op
+Iteration   1: 93,074 us/op
+                 gc.alloc.rate:      385,575 MB/sec
+                 gc.alloc.rate.norm: 37633,874 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   2: 91,388 us/op
+                 gc.alloc.rate:      392,640 MB/sec
+                 gc.alloc.rate.norm: 37629,102 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   3: 92,053 us/op
+                 gc.alloc.rate:      389,830 MB/sec
+                 gc.alloc.rate.norm: 37631,555 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   4: 94,609 us/op
+                 gc.alloc.rate:      379,295 MB/sec
+                 gc.alloc.rate.norm: 37631,143 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   5: 92,902 us/op
+                 gc.alloc.rate:      386,289 MB/sec
+                 gc.alloc.rate.norm: 37633,599 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   6: 93,835 us/op
+                 gc.alloc.rate:      382,419 MB/sec
+                 gc.alloc.rate.norm: 37630,494 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   7: 92,183 us/op
+                 gc.alloc.rate:      389,180 MB/sec
+                 gc.alloc.rate.norm: 37621,914 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   8: 93,381 us/op
+                 gc.alloc.rate:      384,278 MB/sec
+                 gc.alloc.rate.norm: 37631,591 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   9: 92,695 us/op
+                 gc.alloc.rate:      387,065 MB/sec
+                 gc.alloc.rate.norm: 37625,115 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration  10: 99,486 us/op
+                 gc.alloc.rate:      359,364 MB/sec
+                 gc.alloc.rate.norm: 37637,472 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+
+# Run progress: 16,67% complete, ETA 00:05:08
+# Fork: 2 of 3
+# Warmup Iteration   1: 146,224 us/op
+# Warmup Iteration   2: 110,161 us/op
+# Warmup Iteration   3: 111,452 us/op
+# Warmup Iteration   4: 99,848 us/op
+# Warmup Iteration   5: 94,468 us/op
+Iteration   1: 98,649 us/op
+                 gc.alloc.rate:      362,990 MB/sec
+                 gc.alloc.rate.norm: 37551,132 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   2: 98,232 us/op
+                 gc.alloc.rate:      364,572 MB/sec
+                 gc.alloc.rate.norm: 37556,986 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   3: 108,924 us/op
+                 gc.alloc.rate:      328,918 MB/sec
+                 gc.alloc.rate.norm: 37570,929 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 97,387 us/op
+                 gc.alloc.rate:      367,783 MB/sec
+                 gc.alloc.rate.norm: 37560,306 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   5: 95,300 us/op
+                 gc.alloc.rate:      375,864 MB/sec
+                 gc.alloc.rate.norm: 37562,852 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   6: 95,707 us/op
+                 gc.alloc.rate:      374,184 MB/sec
+                 gc.alloc.rate.norm: 37554,568 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   7: 97,681 us/op
+                 gc.alloc.rate:      366,524 MB/sec
+                 gc.alloc.rate.norm: 37548,416 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   8: 95,533 us/op
+                 gc.alloc.rate:      374,747 MB/sec
+                 gc.alloc.rate.norm: 37549,328 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   9: 97,267 us/op
+                 gc.alloc.rate:      368,061 MB/sec
+                 gc.alloc.rate.norm: 37542,906 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration  10: 106,032 us/op
+                 gc.alloc.rate:      336,172 MB/sec
+                 gc.alloc.rate.norm: 37565,152 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+
+# Run progress: 20,83% complete, ETA 00:04:53
+# Fork: 3 of 3
+# Warmup Iteration   1: 335,016 us/op
+# Warmup Iteration   2: 162,478 us/op
+# Warmup Iteration   3: 109,778 us/op
+# Warmup Iteration   4: 97,591 us/op
+# Warmup Iteration   5: 96,602 us/op
+Iteration   1: 108,323 us/op
+                 gc.alloc.rate:      330,572 MB/sec
+                 gc.alloc.rate.norm: 37551,091 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   2: 95,240 us/op
+                 gc.alloc.rate:      375,875 MB/sec
+                 gc.alloc.rate.norm: 37543,040 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   3: 98,891 us/op
+                 gc.alloc.rate:      362,040 MB/sec
+                 gc.alloc.rate.norm: 37544,945 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   4: 99,977 us/op
+                 gc.alloc.rate:      358,079 MB/sec
+                 gc.alloc.rate.norm: 37541,638 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   5: 95,469 us/op
+                 gc.alloc.rate:      375,046 MB/sec
+                 gc.alloc.rate.norm: 37548,118 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   6: 96,855 us/op
+                 gc.alloc.rate:      369,691 MB/sec
+                 gc.alloc.rate.norm: 37549,011 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   7: 95,891 us/op
+                 gc.alloc.rate:      373,344 MB/sec
+                 gc.alloc.rate.norm: 37542,686 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   8: 95,249 us/op
+                 gc.alloc.rate:      375,750 MB/sec
+                 gc.alloc.rate.norm: 37535,091 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   9: 96,526 us/op
+                 gc.alloc.rate:      370,792 MB/sec
+                 gc.alloc.rate.norm: 37537,328 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration  10: 95,344 us/op
+                 gc.alloc.rate:      374,804 MB/sec
+                 gc.alloc.rate.norm: 37546,215 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+
+
+Result "ram.ka.ru.JMHHttpBenchmark.getUser":
+  96,803 ±(99.9%) 2,916 us/op [Average]
+  (min, avg, max) = (91,388, 96,803, 108,924), stdev = 4,365
+  CI (99.9%): [93,887, 99,719] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate":
+  370,725 ±(99.9%) 10,751 MB/sec [Average]
+  (min, avg, max) = (328,918, 370,725, 392,640), stdev = 16,091
+  CI (99.9%): [359,974, 381,475] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate.norm":
+  37576,920 ±(99.9%) 26,330 B/op [Average]
+  (min, avg, max) = (37535,091, 37576,920, 37637,472), stdev = 39,410
+  CI (99.9%): [37550,590, 37603,250] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.count":
+  26,000 ±(99.9%) 0,001 counts [Sum]
+  (min, avg, max) = (≈ 0, 0,867, 1,000), stdev = 0,346
+  CI (99.9%): [26,000, 26,000] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.time":
+  41,000 ±(99.9%) 0,001 ms [Sum]
+  (min, avg, max) = (≈ 0, 1,367, 2,000), stdev = 0,718
+  CI (99.9%): [41,000, 41,000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.11, OpenJDK 64-Bit Server VM, 21.0.11+10-LTS
+# VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ram.ka.ru.JMHHttpBenchmark.getUser
+# Parameters: (encodePerRequest = false, format = Protobuf)
+
+# Run progress: 25,00% complete, ETA 00:04:38
+# Fork: 1 of 3
+# Warmup Iteration   1: 156,189 us/op
+# Warmup Iteration   2: 116,040 us/op
+# Warmup Iteration   3: 102,416 us/op
+# Warmup Iteration   4: 97,033 us/op
+# Warmup Iteration   5: 96,736 us/op
+Iteration   1: 98,425 us/op
+                 gc.alloc.rate:      362,036 MB/sec
+                 gc.alloc.rate.norm: 37368,196 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   2: 105,300 us/op
+                 gc.alloc.rate:      338,405 MB/sec
+                 gc.alloc.rate.norm: 37368,637 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   3: 96,927 us/op
+                 gc.alloc.rate:      367,628 MB/sec
+                 gc.alloc.rate.norm: 37367,854 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 101,615 us/op
+                 gc.alloc.rate:      350,682 MB/sec
+                 gc.alloc.rate.norm: 37369,189 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   5: 97,732 us/op
+                 gc.alloc.rate:      364,682 MB/sec
+                 gc.alloc.rate.norm: 37377,189 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   6: 99,529 us/op
+                 gc.alloc.rate:      358,039 MB/sec
+                 gc.alloc.rate.norm: 37369,622 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   7: 99,322 us/op
+                 gc.alloc.rate:      358,722 MB/sec
+                 gc.alloc.rate.norm: 37367,190 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   8: 99,140 us/op
+                 gc.alloc.rate:      359,376 MB/sec
+                 gc.alloc.rate.norm: 37363,170 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   9: 98,256 us/op
+                 gc.alloc.rate:      362,638 MB/sec
+                 gc.alloc.rate.norm: 37365,648 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration  10: 103,439 us/op
+                 gc.alloc.rate:      343,883 MB/sec
+                 gc.alloc.rate.norm: 37374,210 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+
+# Run progress: 29,17% complete, ETA 00:04:22
+# Fork: 2 of 3
+# Warmup Iteration   1: 164,091 us/op
+# Warmup Iteration   2: 135,232 us/op
+# Warmup Iteration   3: 98,274 us/op
+# Warmup Iteration   4: 96,658 us/op
+# Warmup Iteration   5: 97,081 us/op
+Iteration   1: 101,271 us/op
+                 gc.alloc.rate:      351,594 MB/sec
+                 gc.alloc.rate.norm: 37339,733 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   2: 97,285 us/op
+                 gc.alloc.rate:      365,967 MB/sec
+                 gc.alloc.rate.norm: 37336,026 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   3: 96,360 us/op
+                 gc.alloc.rate:      369,498 MB/sec
+                 gc.alloc.rate.norm: 37337,974 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 96,451 us/op
+                 gc.alloc.rate:      369,147 MB/sec
+                 gc.alloc.rate.norm: 37337,762 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   5: 97,466 us/op
+                 gc.alloc.rate:      365,392 MB/sec
+                 gc.alloc.rate.norm: 37346,648 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   6: 98,159 us/op
+                 gc.alloc.rate:      362,721 MB/sec
+                 gc.alloc.rate.norm: 37337,134 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   7: 101,455 us/op
+                 gc.alloc.rate:      350,925 MB/sec
+                 gc.alloc.rate.norm: 37335,487 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   8: 98,009 us/op
+                 gc.alloc.rate:      363,229 MB/sec
+                 gc.alloc.rate.norm: 37332,341 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   9: 98,276 us/op
+                 gc.alloc.rate:      362,245 MB/sec
+                 gc.alloc.rate.norm: 37332,632 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration  10: 98,321 us/op
+                 gc.alloc.rate:      361,466 MB/sec
+                 gc.alloc.rate.norm: 37339,828 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+
+# Run progress: 33,33% complete, ETA 00:04:07
+# Fork: 3 of 3
+# Warmup Iteration   1: 164,503 us/op
+# Warmup Iteration   2: 126,588 us/op
+# Warmup Iteration   3: 102,414 us/op
+# Warmup Iteration   4: 99,659 us/op
+# Warmup Iteration   5: 97,463 us/op
+Iteration   1: 98,172 us/op
+                 gc.alloc.rate:      365,926 MB/sec
+                 gc.alloc.rate.norm: 37674,781 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   2: 98,958 us/op
+                 gc.alloc.rate:      362,984 MB/sec
+                 gc.alloc.rate.norm: 37668,953 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   3: 97,825 us/op
+                 gc.alloc.rate:      367,262 MB/sec
+                 gc.alloc.rate.norm: 37676,082 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 95,009 us/op
+                 gc.alloc.rate:      378,126 MB/sec
+                 gc.alloc.rate.norm: 37673,917 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   5: 98,471 us/op
+                 gc.alloc.rate:      364,893 MB/sec
+                 gc.alloc.rate.norm: 37679,982 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   6: 94,779 us/op
+                 gc.alloc.rate:      379,052 MB/sec
+                 gc.alloc.rate.norm: 37674,618 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   7: 94,151 us/op
+                 gc.alloc.rate:      381,523 MB/sec
+                 gc.alloc.rate.norm: 37669,207 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   8: 91,028 us/op
+                 gc.alloc.rate:      394,611 MB/sec
+                 gc.alloc.rate.norm: 37669,084 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   9: 91,624 us/op
+                 gc.alloc.rate:      392,027 MB/sec
+                 gc.alloc.rate.norm: 37667,698 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration  10: 93,902 us/op
+                 gc.alloc.rate:      381,928 MB/sec
+                 gc.alloc.rate.norm: 37678,550 B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "ram.ka.ru.JMHHttpBenchmark.getUser":
+  97,889 ±(99.9%) 2,048 us/op [Average]
+  (min, avg, max) = (91,028, 97,889, 105,300), stdev = 3,066
+  CI (99.9%): [95,840, 99,937] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate":
+  365,220 ±(99.9%) 8,312 MB/sec [Average]
+  (min, avg, max) = (338,405, 365,220, 394,611), stdev = 12,442
+  CI (99.9%): [356,908, 373,533] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate.norm":
+  37459,978 ±(99.9%) 102,903 B/op [Average]
+  (min, avg, max) = (37332,341, 37459,978, 37679,982), stdev = 154,021
+  CI (99.9%): [37357,075, 37562,881] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.count":
+  24,000 ±(99.9%) 0,001 counts [Sum]
+  (min, avg, max) = (≈ 0, 0,800, 1,000), stdev = 0,407
+  CI (99.9%): [24,000, 24,000] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.time":
+  17,000 ±(99.9%) 0,001 ms [Sum]
+  (min, avg, max) = (≈ 0, 0,567, 1,000), stdev = 0,504
+  CI (99.9%): [17,000, 17,000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.11, OpenJDK 64-Bit Server VM, 21.0.11+10-LTS
+# VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ram.ka.ru.JMHHttpBenchmark.getUser
+# Parameters: (encodePerRequest = false, format = FlatBuffers)
+
+# Run progress: 37,50% complete, ETA 00:03:51
+# Fork: 1 of 3
+# Warmup Iteration   1: 149,128 us/op
+# Warmup Iteration   2: 119,610 us/op
+# Warmup Iteration   3: 96,830 us/op
+# Warmup Iteration   4: 93,717 us/op
+# Warmup Iteration   5: 98,748 us/op
+Iteration   1: 92,986 us/op
+                 gc.alloc.rate:      387,108 MB/sec
+                 gc.alloc.rate.norm: 37748,377 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   2: 93,268 us/op
+                 gc.alloc.rate:      385,912 MB/sec
+                 gc.alloc.rate.norm: 37745,825 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   3: 97,170 us/op
+                 gc.alloc.rate:      370,439 MB/sec
+                 gc.alloc.rate.norm: 37747,435 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   4: 93,040 us/op
+                 gc.alloc.rate:      386,934 MB/sec
+                 gc.alloc.rate.norm: 37752,642 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   5: 93,169 us/op
+                 gc.alloc.rate:      386,407 MB/sec
+                 gc.alloc.rate.norm: 37753,287 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   6: 92,278 us/op
+                 gc.alloc.rate:      390,063 MB/sec
+                 gc.alloc.rate.norm: 37746,096 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   7: 91,946 us/op
+                 gc.alloc.rate:      391,383 MB/sec
+                 gc.alloc.rate.norm: 37737,765 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   8: 95,490 us/op
+                 gc.alloc.rate:      376,862 MB/sec
+                 gc.alloc.rate.norm: 37738,258 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   9: 93,982 us/op
+                 gc.alloc.rate:      382,930 MB/sec
+                 gc.alloc.rate.norm: 37740,824 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration  10: 91,755 us/op
+                 gc.alloc.rate:      391,536 MB/sec
+                 gc.alloc.rate.norm: 37742,841 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+
+# Run progress: 41,67% complete, ETA 00:03:35
+# Fork: 2 of 3
+# Warmup Iteration   1: 150,722 us/op
+# Warmup Iteration   2: 126,666 us/op
+# Warmup Iteration   3: 101,214 us/op
+# Warmup Iteration   4: 102,170 us/op
+# Warmup Iteration   5: 101,896 us/op
+Iteration   1: 95,238 us/op
+                 gc.alloc.rate:      378,735 MB/sec
+                 gc.alloc.rate.norm: 37825,689 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   2: 93,003 us/op
+                 gc.alloc.rate:      387,833 MB/sec
+                 gc.alloc.rate.norm: 37824,841 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   3: 93,268 us/op
+                 gc.alloc.rate:      386,703 MB/sec
+                 gc.alloc.rate.norm: 37822,255 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   4: 94,882 us/op
+                 gc.alloc.rate:      380,123 MB/sec
+                 gc.alloc.rate.norm: 37824,523 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 94,267 us/op
+                 gc.alloc.rate:      382,701 MB/sec
+                 gc.alloc.rate.norm: 37832,070 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   6: 95,923 us/op
+                 gc.alloc.rate:      376,049 MB/sec
+                 gc.alloc.rate.norm: 37827,488 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   7: 95,577 us/op
+                 gc.alloc.rate:      377,371 MB/sec
+                 gc.alloc.rate.norm: 37822,857 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   8: 93,904 us/op
+                 gc.alloc.rate:      384,054 MB/sec
+                 gc.alloc.rate.norm: 37819,803 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   9: 94,597 us/op
+                 gc.alloc.rate:      381,239 MB/sec
+                 gc.alloc.rate.norm: 37819,880 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration  10: 101,652 us/op
+                 gc.alloc.rate:      353,982 MB/sec
+                 gc.alloc.rate.norm: 37828,184 B/op
+                 gc.count:           ≈ 0 counts
+
+
+# Run progress: 45,83% complete, ETA 00:03:20
+# Fork: 3 of 3
+# Warmup Iteration   1: 160,167 us/op
+# Warmup Iteration   2: 137,222 us/op
+# Warmup Iteration   3: 96,423 us/op
+# Warmup Iteration   4: 94,008 us/op
+# Warmup Iteration   5: 93,702 us/op
+Iteration   1: 94,719 us/op
+                 gc.alloc.rate:      380,794 MB/sec
+                 gc.alloc.rate.norm: 37823,974 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   2: 96,743 us/op
+                 gc.alloc.rate:      372,842 MB/sec
+                 gc.alloc.rate.norm: 37825,836 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   3: 97,431 us/op
+                 gc.alloc.rate:      370,246 MB/sec
+                 gc.alloc.rate.norm: 37829,523 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   4: 95,882 us/op
+                 gc.alloc.rate:      376,238 MB/sec
+                 gc.alloc.rate.norm: 37830,178 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 95,155 us/op
+                 gc.alloc.rate:      379,229 MB/sec
+                 gc.alloc.rate.norm: 37841,628 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   6: 92,729 us/op
+                 gc.alloc.rate:      389,042 MB/sec
+                 gc.alloc.rate.norm: 37831,584 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   7: 94,205 us/op
+                 gc.alloc.rate:      382,843 MB/sec
+                 gc.alloc.rate.norm: 37821,201 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   8: 102,295 us/op
+                 gc.alloc.rate:      352,575 MB/sec
+                 gc.alloc.rate.norm: 37822,989 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   9: 100,512 us/op
+                 gc.alloc.rate:      358,832 MB/sec
+                 gc.alloc.rate.norm: 37825,338 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration  10: 94,106 us/op
+                 gc.alloc.rate:      382,479 MB/sec
+                 gc.alloc.rate.norm: 37829,963 B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "ram.ka.ru.JMHHttpBenchmark.getUser":
+  95,039 ±(99.9%) 1,763 us/op [Average]
+  (min, avg, max) = (91,755, 95,039, 102,295), stdev = 2,638
+  CI (99.9%): [93,276, 96,802] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate":
+  379,450 ±(99.9%) 6,715 MB/sec [Average]
+  (min, avg, max) = (352,575, 379,450, 391,536), stdev = 10,051
+  CI (99.9%): [372,734, 386,165] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate.norm":
+  37799,438 ±(99.9%) 26,222 B/op [Average]
+  (min, avg, max) = (37737,765, 37799,438, 37841,628), stdev = 39,249
+  CI (99.9%): [37773,216, 37825,661] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.count":
+  25,000 ±(99.9%) 0,001 counts [Sum]
+  (min, avg, max) = (≈ 0, 0,833, 1,000), stdev = 0,379
+  CI (99.9%): [25,000, 25,000] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.time":
+  18,000 ±(99.9%) 0,001 ms [Sum]
+  (min, avg, max) = (≈ 0, 0,600, 1,000), stdev = 0,498
+  CI (99.9%): [18,000, 18,000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.11, OpenJDK 64-Bit Server VM, 21.0.11+10-LTS
+# VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ram.ka.ru.JMHHttpBenchmark.getUser
+# Parameters: (encodePerRequest = true, format = JSON)
+
+# Run progress: 50,00% complete, ETA 00:03:04
+# Fork: 1 of 3
+# Warmup Iteration   1: 176,837 us/op
+# Warmup Iteration   2: 123,996 us/op
+# Warmup Iteration   3: 96,982 us/op
+# Warmup Iteration   4: 97,065 us/op
+# Warmup Iteration   5: 97,811 us/op
+Iteration   1: 95,347 us/op
+                 gc.alloc.rate:      381,488 MB/sec
+                 gc.alloc.rate.norm: 38144,178 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   2: 97,273 us/op
+                 gc.alloc.rate:      373,942 MB/sec
+                 gc.alloc.rate.norm: 38144,653 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   3: 95,796 us/op
+                 gc.alloc.rate:      379,716 MB/sec
+                 gc.alloc.rate.norm: 38145,156 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   4: 97,959 us/op
+                 gc.alloc.rate:      371,332 MB/sec
+                 gc.alloc.rate.norm: 38146,095 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 95,639 us/op
+                 gc.alloc.rate:      380,386 MB/sec
+                 gc.alloc.rate.norm: 38149,785 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   6: 99,064 us/op
+                 gc.alloc.rate:      367,173 MB/sec
+                 gc.alloc.rate.norm: 38143,822 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   7: 94,715 us/op
+                 gc.alloc.rate:      383,975 MB/sec
+                 gc.alloc.rate.norm: 38138,964 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   8: 94,977 us/op
+                 gc.alloc.rate:      382,937 MB/sec
+                 gc.alloc.rate.norm: 38140,404 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   9: 95,927 us/op
+                 gc.alloc.rate:      379,171 MB/sec
+                 gc.alloc.rate.norm: 38143,469 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration  10: 94,611 us/op
+                 gc.alloc.rate:      383,756 MB/sec
+                 gc.alloc.rate.norm: 38149,587 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+
+# Run progress: 54,17% complete, ETA 00:02:49
+# Fork: 2 of 3
+# Warmup Iteration   1: 167,210 us/op
+# Warmup Iteration   2: 121,076 us/op
+# Warmup Iteration   3: 95,202 us/op
+# Warmup Iteration   4: 95,317 us/op
+# Warmup Iteration   5: 93,781 us/op
+Iteration   1: 97,963 us/op
+                 gc.alloc.rate:      370,974 MB/sec
+                 gc.alloc.rate.norm: 38110,622 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   2: 94,555 us/op
+                 gc.alloc.rate:      384,363 MB/sec
+                 gc.alloc.rate.norm: 38112,995 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   3: 94,748 us/op
+                 gc.alloc.rate:      383,555 MB/sec
+                 gc.alloc.rate.norm: 38111,025 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   4: 94,711 us/op
+                 gc.alloc.rate:      383,738 MB/sec
+                 gc.alloc.rate.norm: 38113,301 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   5: 94,809 us/op
+                 gc.alloc.rate:      383,382 MB/sec
+                 gc.alloc.rate.norm: 38116,639 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   6: 94,947 us/op
+                 gc.alloc.rate:      382,743 MB/sec
+                 gc.alloc.rate.norm: 38108,462 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   7: 97,236 us/op
+                 gc.alloc.rate:      373,694 MB/sec
+                 gc.alloc.rate.norm: 38105,132 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   8: 94,024 us/op
+                 gc.alloc.rate:      386,471 MB/sec
+                 gc.alloc.rate.norm: 38107,279 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   9: 95,041 us/op
+                 gc.alloc.rate:      382,314 MB/sec
+                 gc.alloc.rate.norm: 38105,095 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration  10: 94,423 us/op
+                 gc.alloc.rate:      151,473 MB/sec
+                 gc.alloc.rate.norm: 15026,392 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+
+# Run progress: 58,33% complete, ETA 00:02:34
+# Fork: 3 of 3
+# Warmup Iteration   1: 158,600 us/op
+# Warmup Iteration   2: 114,279 us/op
+# Warmup Iteration   3: 102,586 us/op
+# Warmup Iteration   4: 97,730 us/op
+# Warmup Iteration   5: 93,465 us/op
+Iteration   1: 93,195 us/op
+                 gc.alloc.rate:      390,099 MB/sec
+                 gc.alloc.rate.norm: 38124,596 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   2: 94,192 us/op
+                 gc.alloc.rate:      386,005 MB/sec
+                 gc.alloc.rate.norm: 38128,784 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   3: 96,168 us/op
+                 gc.alloc.rate:      378,097 MB/sec
+                 gc.alloc.rate.norm: 38131,409 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   4: 101,378 us/op
+                 gc.alloc.rate:      358,659 MB/sec
+                 gc.alloc.rate.norm: 38130,262 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   5: 104,166 us/op
+                 gc.alloc.rate:      349,114 MB/sec
+                 gc.alloc.rate.norm: 38136,938 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   6: 102,813 us/op
+                 gc.alloc.rate:      353,653 MB/sec
+                 gc.alloc.rate.norm: 38130,270 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   7: 100,452 us/op
+                 gc.alloc.rate:      361,907 MB/sec
+                 gc.alloc.rate.norm: 38123,785 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   8: 97,630 us/op
+                 gc.alloc.rate:      372,328 MB/sec
+                 gc.alloc.rate.norm: 38119,508 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   9: 97,717 us/op
+                 gc.alloc.rate:      371,981 MB/sec
+                 gc.alloc.rate.norm: 38118,098 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration  10: 98,223 us/op
+                 gc.alloc.rate:      369,314 MB/sec
+                 gc.alloc.rate.norm: 38130,785 B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "ram.ka.ru.JMHHttpBenchmark.getUser":
+  96,657 ±(99.9%) 1,803 us/op [Average]
+  (min, avg, max) = (93,195, 96,657, 104,166), stdev = 2,699
+  CI (99.9%): [94,853, 98,460] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate":
+  368,591 ±(99.9%) 28,204 MB/sec [Average]
+  (min, avg, max) = (151,473, 368,591, 390,099), stdev = 42,215
+  CI (99.9%): [340,387, 396,796] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate.norm":
+  37357,916 ±(99.9%) 2817,951 B/op [Average]
+  (min, avg, max) = (15026,392, 37357,916, 38149,785), stdev = 4217,777
+  CI (99.9%): [34539,965, 40175,867] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.count":
+  26,000 ±(99.9%) 0,001 counts [Sum]
+  (min, avg, max) = (≈ 0, 0,867, 1,000), stdev = 0,346
+  CI (99.9%): [26,000, 26,000] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.time":
+  28,000 ±(99.9%) 0,001 ms [Sum]
+  (min, avg, max) = (≈ 0, 0,933, 2,000), stdev = 0,450
+  CI (99.9%): [28,000, 28,000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.11, OpenJDK 64-Bit Server VM, 21.0.11+10-LTS
+# VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ram.ka.ru.JMHHttpBenchmark.getUser
+# Parameters: (encodePerRequest = true, format = XML)
+
+# Run progress: 62,50% complete, ETA 00:02:18
+# Fork: 1 of 3
+# Warmup Iteration   1: 217,866 us/op
+# Warmup Iteration   2: 153,206 us/op
+# Warmup Iteration   3: 105,409 us/op
+# Warmup Iteration   4: 99,630 us/op
+# Warmup Iteration   5: 97,895 us/op
+Iteration   1: 99,671 us/op
+                 gc.alloc.rate:      373,385 MB/sec
+                 gc.alloc.rate.norm: 39026,496 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   2: 98,413 us/op
+                 gc.alloc.rate:      378,067 MB/sec
+                 gc.alloc.rate.norm: 39017,554 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 101,256 us/op
+                 gc.alloc.rate:      367,500 MB/sec
+                 gc.alloc.rate.norm: 39022,407 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   4: 97,106 us/op
+                 gc.alloc.rate:      383,206 MB/sec
+                 gc.alloc.rate.norm: 39022,647 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   5: 97,604 us/op
+                 gc.alloc.rate:      381,335 MB/sec
+                 gc.alloc.rate.norm: 39031,437 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   6: 96,957 us/op
+                 gc.alloc.rate:      383,783 MB/sec
+                 gc.alloc.rate.norm: 39021,702 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   7: 99,702 us/op
+                 gc.alloc.rate:      373,177 MB/sec
+                 gc.alloc.rate.norm: 39016,975 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   8: 98,366 us/op
+                 gc.alloc.rate:      378,257 MB/sec
+                 gc.alloc.rate.norm: 39018,178 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   9: 97,111 us/op
+                 gc.alloc.rate:      383,107 MB/sec
+                 gc.alloc.rate.norm: 39014,790 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration  10: 97,131 us/op
+                 gc.alloc.rate:      381,961 MB/sec
+                 gc.alloc.rate.norm: 39026,343 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+
+# Run progress: 66,67% complete, ETA 00:02:03
+# Fork: 2 of 3
+# Warmup Iteration   1: 171,874 us/op
+# Warmup Iteration   2: 132,838 us/op
+# Warmup Iteration   3: 100,686 us/op
+# Warmup Iteration   4: 100,575 us/op
+# Warmup Iteration   5: 99,307 us/op
+Iteration   1: 97,428 us/op
+                 gc.alloc.rate:      381,629 MB/sec
+                 gc.alloc.rate.norm: 38997,809 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   2: 102,669 us/op
+                 gc.alloc.rate:      362,231 MB/sec
+                 gc.alloc.rate.norm: 39000,059 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   3: 97,901 us/op
+                 gc.alloc.rate:      379,876 MB/sec
+                 gc.alloc.rate.norm: 38999,932 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 99,063 us/op
+                 gc.alloc.rate:      375,437 MB/sec
+                 gc.alloc.rate.norm: 39001,865 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   5: 97,960 us/op
+                 gc.alloc.rate:      379,704 MB/sec
+                 gc.alloc.rate.norm: 39005,903 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   6: 97,249 us/op
+                 gc.alloc.rate:      382,421 MB/sec
+                 gc.alloc.rate.norm: 38999,995 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   7: 97,057 us/op
+                 gc.alloc.rate:      383,137 MB/sec
+                 gc.alloc.rate.norm: 38995,993 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   8: 96,342 us/op
+                 gc.alloc.rate:      385,969 MB/sec
+                 gc.alloc.rate.norm: 38994,869 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   9: 104,690 us/op
+                 gc.alloc.rate:      355,094 MB/sec
+                 gc.alloc.rate.norm: 38984,699 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration  10: 96,022 us/op
+                 gc.alloc.rate:      386,569 MB/sec
+                 gc.alloc.rate.norm: 39003,663 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+
+# Run progress: 70,83% complete, ETA 00:01:47
+# Fork: 3 of 3
+# Warmup Iteration   1: 173,780 us/op
+# Warmup Iteration   2: 130,454 us/op
+# Warmup Iteration   3: 102,381 us/op
+# Warmup Iteration   4: 105,350 us/op
+# Warmup Iteration   5: 101,241 us/op
+Iteration   1: 100,143 us/op
+                 gc.alloc.rate:      369,633 MB/sec
+                 gc.alloc.rate.norm: 38817,832 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   2: 99,713 us/op
+                 gc.alloc.rate:      371,226 MB/sec
+                 gc.alloc.rate.norm: 38818,040 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 103,301 us/op
+                 gc.alloc.rate:      358,308 MB/sec
+                 gc.alloc.rate.norm: 38815,084 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   4: 98,291 us/op
+                 gc.alloc.rate:      376,591 MB/sec
+                 gc.alloc.rate.norm: 38817,182 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   5: 98,549 us/op
+                 gc.alloc.rate:      375,688 MB/sec
+                 gc.alloc.rate.norm: 38825,559 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   6: 97,634 us/op
+                 gc.alloc.rate:      379,147 MB/sec
+                 gc.alloc.rate.norm: 38819,411 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   7: 102,736 us/op
+                 gc.alloc.rate:      360,308 MB/sec
+                 gc.alloc.rate.norm: 38818,691 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   8: 98,298 us/op
+                 gc.alloc.rate:      376,548 MB/sec
+                 gc.alloc.rate.norm: 38815,339 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   9: 103,497 us/op
+                 gc.alloc.rate:      357,620 MB/sec
+                 gc.alloc.rate.norm: 38814,036 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration  10: 96,577 us/op
+                 gc.alloc.rate:      382,639 MB/sec
+                 gc.alloc.rate.norm: 38824,380 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+
+
+
+Result "ram.ka.ru.JMHHttpBenchmark.getUser":
+  98,948 ±(99.9%) 1,571 us/op [Average]
+  (min, avg, max) = (96,022, 98,948, 104,690), stdev = 2,351
+  CI (99.9%): [97,377, 100,519] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate":
+  375,452 ±(99.9%) 5,976 MB/sec [Average]
+  (min, avg, max) = (355,094, 375,452, 386,569), stdev = 8,945
+  CI (99.9%): [369,476, 381,428] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate.norm":
+  38946,296 ±(99.9%) 61,806 B/op [Average]
+  (min, avg, max) = (38814,036, 38946,296, 39031,437), stdev = 92,508
+  CI (99.9%): [38884,490, 39008,102] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.count":
+  25,000 ±(99.9%) 0,001 counts [Sum]
+  (min, avg, max) = (≈ 0, 0,833, 1,000), stdev = 0,379
+  CI (99.9%): [25,000, 25,000] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.time":
+  39,000 ±(99.9%) 0,001 ms [Sum]
+  (min, avg, max) = (≈ 0, 1,300, 2,000), stdev = 0,750
+  CI (99.9%): [39,000, 39,000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.11, OpenJDK 64-Bit Server VM, 21.0.11+10-LTS
+# VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ram.ka.ru.JMHHttpBenchmark.getUser
+# Parameters: (encodePerRequest = true, format = Protobuf)
+
+# Run progress: 75,00% complete, ETA 00:01:32
+# Fork: 1 of 3
+# Warmup Iteration   1: 162,057 us/op
+# Warmup Iteration   2: 127,359 us/op
+# Warmup Iteration   3: 103,814 us/op
+# Warmup Iteration   4: 97,989 us/op
+# Warmup Iteration   5: 95,734 us/op
+Iteration   1: 95,707 us/op
+                 gc.alloc.rate:      375,696 MB/sec
+                 gc.alloc.rate.norm: 37706,563 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   2: 96,187 us/op
+                 gc.alloc.rate:      373,099 MB/sec
+                 gc.alloc.rate.norm: 37633,872 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   3: 94,702 us/op
+                 gc.alloc.rate:      378,970 MB/sec
+                 gc.alloc.rate.norm: 37635,754 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 96,486 us/op
+                 gc.alloc.rate:      371,970 MB/sec
+                 gc.alloc.rate.norm: 37636,169 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   5: 98,311 us/op
+                 gc.alloc.rate:      365,095 MB/sec
+                 gc.alloc.rate.norm: 37639,416 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   6: 95,500 us/op
+                 gc.alloc.rate:      375,820 MB/sec
+                 gc.alloc.rate.norm: 37637,393 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   7: 95,815 us/op
+                 gc.alloc.rate:      374,525 MB/sec
+                 gc.alloc.rate.norm: 37631,470 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   8: 95,348 us/op
+                 gc.alloc.rate:      376,388 MB/sec
+                 gc.alloc.rate.norm: 37634,399 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   9: 95,376 us/op
+                 gc.alloc.rate:      376,262 MB/sec
+                 gc.alloc.rate.norm: 37632,908 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration  10: 95,371 us/op
+                 gc.alloc.rate:      375,694 MB/sec
+                 gc.alloc.rate.norm: 37643,948 B/op
+                 gc.count:           ≈ 0 counts
+
+
+# Run progress: 79,17% complete, ETA 00:01:17
+# Fork: 2 of 3
+# Warmup Iteration   1: 165,831 us/op
+# Warmup Iteration   2: 183,193 us/op
+# Warmup Iteration   3: 119,090 us/op
+# Warmup Iteration   4: 97,055 us/op
+# Warmup Iteration   5: 96,282 us/op
+Iteration   1: 96,074 us/op
+                 gc.alloc.rate:      372,696 MB/sec
+                 gc.alloc.rate.norm: 37549,613 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 95,268 us/op
+                 gc.alloc.rate:      375,944 MB/sec
+                 gc.alloc.rate.norm: 37558,436 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   3: 97,712 us/op
+                 gc.alloc.rate:      366,530 MB/sec
+                 gc.alloc.rate.norm: 37557,908 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   4: 95,680 us/op
+                 gc.alloc.rate:      374,338 MB/sec
+                 gc.alloc.rate.norm: 37559,808 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   5: 95,387 us/op
+                 gc.alloc.rate:      375,566 MB/sec
+                 gc.alloc.rate.norm: 37567,459 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   6: 95,205 us/op
+                 gc.alloc.rate:      376,207 MB/sec
+                 gc.alloc.rate.norm: 37559,416 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   7: 95,587 us/op
+                 gc.alloc.rate:      374,685 MB/sec
+                 gc.alloc.rate.norm: 37558,459 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   8: 98,090 us/op
+                 gc.alloc.rate:      365,112 MB/sec
+                 gc.alloc.rate.norm: 37557,663 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   9: 94,981 us/op
+                 gc.alloc.rate:      376,995 MB/sec
+                 gc.alloc.rate.norm: 37552,680 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration  10: 94,872 us/op
+                 gc.alloc.rate:      376,802 MB/sec
+                 gc.alloc.rate.norm: 37561,985 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+
+# Run progress: 83,33% complete, ETA 00:01:01
+# Fork: 3 of 3
+# Warmup Iteration   1: 148,300 us/op
+# Warmup Iteration   2: 114,345 us/op
+# Warmup Iteration   3: 97,738 us/op
+# Warmup Iteration   4: 94,533 us/op
+# Warmup Iteration   5: 97,251 us/op
+Iteration   1: 94,995 us/op
+                 gc.alloc.rate:      379,435 MB/sec
+                 gc.alloc.rate.norm: 37799,538 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   2: 95,698 us/op
+                 gc.alloc.rate:      376,586 MB/sec
+                 gc.alloc.rate.norm: 37792,782 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   3: 96,313 us/op
+                 gc.alloc.rate:      374,276 MB/sec
+                 gc.alloc.rate.norm: 37803,007 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   4: 94,328 us/op
+                 gc.alloc.rate:      382,174 MB/sec
+                 gc.alloc.rate.norm: 37803,899 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   5: 94,853 us/op
+                 gc.alloc.rate:      380,095 MB/sec
+                 gc.alloc.rate.norm: 37807,724 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   6: 94,019 us/op
+                 gc.alloc.rate:      383,390 MB/sec
+                 gc.alloc.rate.norm: 37800,162 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   7: 94,092 us/op
+                 gc.alloc.rate:      383,035 MB/sec
+                 gc.alloc.rate.norm: 37794,632 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   8: 97,913 us/op
+                 gc.alloc.rate:      368,020 MB/sec
+                 gc.alloc.rate.norm: 37787,180 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   9: 95,169 us/op
+                 gc.alloc.rate:      378,750 MB/sec
+                 gc.alloc.rate.norm: 37799,304 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration  10: 95,177 us/op
+                 gc.alloc.rate:      378,091 MB/sec
+                 gc.alloc.rate.norm: 37805,668 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+
+
+Result "ram.ka.ru.JMHHttpBenchmark.getUser":
+  95,674 ±(99.9%) 0,734 us/op [Average]
+  (min, avg, max) = (94,019, 95,674, 98,311), stdev = 1,099
+  CI (99.9%): [94,940, 96,408] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate":
+  375,408 ±(99.9%) 3,089 MB/sec [Average]
+  (min, avg, max) = (365,095, 375,408, 383,390), stdev = 4,623
+  CI (99.9%): [372,320, 378,497] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate.norm":
+  37666,974 ±(99.9%) 68,422 B/op [Average]
+  (min, avg, max) = (37549,613, 37666,974, 37807,724), stdev = 102,410
+  CI (99.9%): [37598,552, 37735,395] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.count":
+  25,000 ±(99.9%) 0,001 counts [Sum]
+  (min, avg, max) = (≈ 0, 0,833, 1,000), stdev = 0,379
+  CI (99.9%): [25,000, 25,000] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.time":
+  18,000 ±(99.9%) 0,001 ms [Sum]
+  (min, avg, max) = (≈ 0, 0,600, 1,000), stdev = 0,498
+  CI (99.9%): [18,000, 18,000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.11, OpenJDK 64-Bit Server VM, 21.0.11+10-LTS
+# VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: ram.ka.ru.JMHHttpBenchmark.getUser
+# Parameters: (encodePerRequest = true, format = FlatBuffers)
+
+# Run progress: 87,50% complete, ETA 00:00:46
+# Fork: 1 of 3
+# Warmup Iteration   1: 146,128 us/op
+# Warmup Iteration   2: 113,731 us/op
+# Warmup Iteration   3: 99,203 us/op
+# Warmup Iteration   4: 95,855 us/op
+# Warmup Iteration   5: 94,608 us/op
+Iteration   1: 95,986 us/op
+                 gc.alloc.rate:      389,579 MB/sec
+                 gc.alloc.rate.norm: 39214,757 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   2: 96,066 us/op
+                 gc.alloc.rate:      389,285 MB/sec
+                 gc.alloc.rate.norm: 39216,944 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   3: 94,755 us/op
+                 gc.alloc.rate:      394,707 MB/sec
+                 gc.alloc.rate.norm: 39220,151 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   4: 95,741 us/op
+                 gc.alloc.rate:      390,617 MB/sec
+                 gc.alloc.rate.norm: 39217,627 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   5: 96,510 us/op
+                 gc.alloc.rate:      387,523 MB/sec
+                 gc.alloc.rate.norm: 39222,229 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   6: 96,311 us/op
+                 gc.alloc.rate:      388,291 MB/sec
+                 gc.alloc.rate.norm: 39218,278 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   7: 96,070 us/op
+                 gc.alloc.rate:      389,248 MB/sec
+                 gc.alloc.rate.norm: 39214,729 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   8: 95,908 us/op
+                 gc.alloc.rate:      389,891 MB/sec
+                 gc.alloc.rate.norm: 39213,273 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   9: 94,767 us/op
+                 gc.alloc.rate:      394,623 MB/sec
+                 gc.alloc.rate.norm: 39217,412 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration  10: 94,979 us/op
+                 gc.alloc.rate:      393,087 MB/sec
+                 gc.alloc.rate.norm: 39224,016 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+
+# Run progress: 91,67% complete, ETA 00:00:30
+# Fork: 2 of 3
+# Warmup Iteration   1: 146,348 us/op
+# Warmup Iteration   2: 135,306 us/op
+# Warmup Iteration   3: 98,361 us/op
+# Warmup Iteration   4: 94,677 us/op
+# Warmup Iteration   5: 95,453 us/op
+Iteration   1: 95,432 us/op
+                 gc.alloc.rate:      394,160 MB/sec
+                 gc.alloc.rate.norm: 39446,120 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   2: 95,514 us/op
+                 gc.alloc.rate:      393,821 MB/sec
+                 gc.alloc.rate.norm: 39446,921 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   3: 94,959 us/op
+                 gc.alloc.rate:      396,141 MB/sec
+                 gc.alloc.rate.norm: 39447,343 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   4: 96,934 us/op
+                 gc.alloc.rate:      387,926 MB/sec
+                 gc.alloc.rate.norm: 39432,975 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   5: 98,048 us/op
+                 gc.alloc.rate:      383,611 MB/sec
+                 gc.alloc.rate.norm: 39442,291 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   6: 94,739 us/op
+                 gc.alloc.rate:      397,026 MB/sec
+                 gc.alloc.rate.norm: 39443,982 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   7: 95,023 us/op
+                 gc.alloc.rate:      395,803 MB/sec
+                 gc.alloc.rate.norm: 39440,391 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   8: 94,187 us/op
+                 gc.alloc.rate:      399,331 MB/sec
+                 gc.alloc.rate.norm: 39442,642 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   9: 93,872 us/op
+                 gc.alloc.rate:      400,671 MB/sec
+                 gc.alloc.rate.norm: 39442,511 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration  10: 94,709 us/op
+                 gc.alloc.rate:      396,493 MB/sec
+                 gc.alloc.rate.norm: 39449,821 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+
+# Run progress: 95,83% complete, ETA 00:00:15
+# Fork: 3 of 3
+# Warmup Iteration   1: 151,393 us/op
+# Warmup Iteration   2: 113,835 us/op
+# Warmup Iteration   3: 96,799 us/op
+# Warmup Iteration   4: 95,640 us/op
+# Warmup Iteration   5: 98,131 us/op
+Iteration   1: 96,078 us/op
+                 gc.alloc.rate:      390,793 MB/sec
+                 gc.alloc.rate.norm: 39377,061 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   2: 98,003 us/op
+                 gc.alloc.rate:      383,146 MB/sec
+                 gc.alloc.rate.norm: 39376,660 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   3: 95,251 us/op
+                 gc.alloc.rate:      394,252 MB/sec
+                 gc.alloc.rate.norm: 39380,022 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   4: 96,035 us/op
+                 gc.alloc.rate:      391,024 MB/sec
+                 gc.alloc.rate.norm: 39379,080 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   5: 96,025 us/op
+                 gc.alloc.rate:      391,113 MB/sec
+                 gc.alloc.rate.norm: 39383,949 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   6: 95,573 us/op
+                 gc.alloc.rate:      392,899 MB/sec
+                 gc.alloc.rate.norm: 39377,341 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   7: 95,959 us/op
+                 gc.alloc.rate:      391,304 MB/sec
+                 gc.alloc.rate.norm: 39376,599 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   8: 98,391 us/op
+                 gc.alloc.rate:      381,569 MB/sec
+                 gc.alloc.rate.norm: 39370,588 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   9: 96,143 us/op
+                 gc.alloc.rate:      390,506 MB/sec
+                 gc.alloc.rate.norm: 39371,909 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration  10: 94,859 us/op
+                 gc.alloc.rate:      395,186 MB/sec
+                 gc.alloc.rate.norm: 39381,229 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+
+
+Result "ram.ka.ru.JMHHttpBenchmark.getUser":
+  95,761 ±(99.9%) 0,717 us/op [Average]
+  (min, avg, max) = (93,872, 95,761, 98,391), stdev = 1,073
+  CI (99.9%): [95,044, 96,478] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate":
+  391,787 ±(99.9%) 3,001 MB/sec [Average]
+  (min, avg, max) = (381,569, 391,787, 400,671), stdev = 4,492
+  CI (99.9%): [388,787, 394,788] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate.norm":
+  39346,295 ±(99.9%) 64,392 B/op [Average]
+  (min, avg, max) = (39213,273, 39346,295, 39449,821), stdev = 96,380
+  CI (99.9%): [39281,903, 39410,687] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.count":
+  27,000 ±(99.9%) 0,001 counts [Sum]
+  (min, avg, max) = (≈ 0, 0,900, 1,000), stdev = 0,305
+  CI (99.9%): [27,000, 27,000] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.time":
+  20,000 ±(99.9%) 0,001 ms [Sum]
+  (min, avg, max) = (≈ 0, 0,667, 1,000), stdev = 0,479
+  CI (99.9%): [20,000, 20,000] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:06:09
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                    (encodePerRequest)     (format)  Mode  Cnt      Score      Error   Units
+JMHHttpBenchmark.getUser                                  false         JSON  avgt   30     94,482 ±    1,168   us/op
+JMHHttpBenchmark.getUser:gc.alloc.rate                    false         JSON  avgt   30    371,392 ±   21,380  MB/sec
+JMHHttpBenchmark.getUser:gc.alloc.rate.norm               false         JSON  avgt   30  36804,133 ± 2118,267    B/op
+JMHHttpBenchmark.getUser:gc.count                         false         JSON  avgt   30     27,000             counts
+JMHHttpBenchmark.getUser:gc.time                          false         JSON  avgt   30     29,000                 ms
+JMHHttpBenchmark.getUser                                  false          XML  avgt   30     96,803 ±    2,916   us/op
+JMHHttpBenchmark.getUser:gc.alloc.rate                    false          XML  avgt   30    370,725 ±   10,751  MB/sec
+JMHHttpBenchmark.getUser:gc.alloc.rate.norm               false          XML  avgt   30  37576,920 ±   26,330    B/op
+JMHHttpBenchmark.getUser:gc.count                         false          XML  avgt   30     26,000             counts
+JMHHttpBenchmark.getUser:gc.time                          false          XML  avgt   30     41,000                 ms
+JMHHttpBenchmark.getUser                                  false     Protobuf  avgt   30     97,889 ±    2,048   us/op
+JMHHttpBenchmark.getUser:gc.alloc.rate                    false     Protobuf  avgt   30    365,220 ±    8,312  MB/sec
+JMHHttpBenchmark.getUser:gc.alloc.rate.norm               false     Protobuf  avgt   30  37459,978 ±  102,903    B/op
+JMHHttpBenchmark.getUser:gc.count                         false     Protobuf  avgt   30     24,000             counts
+JMHHttpBenchmark.getUser:gc.time                          false     Protobuf  avgt   30     17,000                 ms
+JMHHttpBenchmark.getUser                                  false  FlatBuffers  avgt   30     95,039 ±    1,763   us/op
+JMHHttpBenchmark.getUser:gc.alloc.rate                    false  FlatBuffers  avgt   30    379,450 ±    6,715  MB/sec
+JMHHttpBenchmark.getUser:gc.alloc.rate.norm               false  FlatBuffers  avgt   30  37799,438 ±   26,222    B/op
+JMHHttpBenchmark.getUser:gc.count                         false  FlatBuffers  avgt   30     25,000             counts
+JMHHttpBenchmark.getUser:gc.time                          false  FlatBuffers  avgt   30     18,000                 ms
+JMHHttpBenchmark.getUser                                   true         JSON  avgt   30     96,657 ±    1,803   us/op
+JMHHttpBenchmark.getUser:gc.alloc.rate                     true         JSON  avgt   30    368,591 ±   28,204  MB/sec
+JMHHttpBenchmark.getUser:gc.alloc.rate.norm                true         JSON  avgt   30  37357,916 ± 2817,951    B/op
+JMHHttpBenchmark.getUser:gc.count                          true         JSON  avgt   30     26,000             counts
+JMHHttpBenchmark.getUser:gc.time                           true         JSON  avgt   30     28,000                 ms
+JMHHttpBenchmark.getUser                                   true          XML  avgt   30     98,948 ±    1,571   us/op
+JMHHttpBenchmark.getUser:gc.alloc.rate                     true          XML  avgt   30    375,452 ±    5,976  MB/sec
+JMHHttpBenchmark.getUser:gc.alloc.rate.norm                true          XML  avgt   30  38946,296 ±   61,806    B/op
+JMHHttpBenchmark.getUser:gc.count                          true          XML  avgt   30     25,000             counts
+JMHHttpBenchmark.getUser:gc.time                           true          XML  avgt   30     39,000                 ms
+JMHHttpBenchmark.getUser                                   true     Protobuf  avgt   30     95,674 ±    0,734   us/op
+JMHHttpBenchmark.getUser:gc.alloc.rate                     true     Protobuf  avgt   30    375,408 ±    3,089  MB/sec
+JMHHttpBenchmark.getUser:gc.alloc.rate.norm                true     Protobuf  avgt   30  37666,974 ±   68,422    B/op
+JMHHttpBenchmark.getUser:gc.count                          true     Protobuf  avgt   30     25,000             counts
+JMHHttpBenchmark.getUser:gc.time                           true     Protobuf  avgt   30     18,000                 ms
+JMHHttpBenchmark.getUser                                   true  FlatBuffers  avgt   30     95,761 ±    0,717   us/op
+JMHHttpBenchmark.getUser:gc.alloc.rate                     true  FlatBuffers  avgt   30    391,787 ±    3,001  MB/sec
+JMHHttpBenchmark.getUser:gc.alloc.rate.norm                true  FlatBuffers  avgt   30  39346,295 ±   64,392    B/op
+JMHHttpBenchmark.getUser:gc.count                          true  FlatBuffers  avgt   30     27,000             counts
+JMHHttpBenchmark.getUser:gc.time                           true  FlatBuffers  avgt   30     20,000                 ms
+kuzaevrr@MacBook-Pro benchmark-serialization %
+
