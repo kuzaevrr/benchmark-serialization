@@ -15,7 +15,7 @@ import java.util.HexFormat;
 
 final class BenchmarkCodec {
     static final int CORPUS_SIZE = 4096;
-    private static final int TAGS_PER_USER = 128;
+    private static final int TAGS_PER_USER = 1024;
 
     private final SerializationFormat format;
     private final Object[] inputs = new Object[CORPUS_SIZE];

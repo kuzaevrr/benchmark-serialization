@@ -12,7 +12,7 @@ import (
 )
 
 const corpusSize = 4096
-const tagsPerUser = 128
+const tagsPerUser = 1024
 
 type codecCase struct {
 	format.SerializationFormat

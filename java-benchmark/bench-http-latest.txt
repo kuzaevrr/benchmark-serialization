@@ -3,35 +3,63 @@
 # VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
 # VM options: <none>
 # Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
-# Warmup: 1 iterations, 100 ms each
-# Measurement: 1 iterations, 100 ms each
+# Warmup: 3 iterations, 2 s each
+# Measurement: 3 iterations, 2 s each
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
 # Benchmark: ram.ka.ru.JMHHttpBenchmark.getUser
 # Parameters: (encodePerRequest = false, format = JSON)
 
-# Run progress: 0,00% complete, ETA 00:00:01
+# Run progress: 0,00% complete, ETA 00:01:36
 # Fork: 1 of 1
-# Warmup Iteration   1: 129,403 us/op
-Iteration   1: 128,845 us/op
-                 gc.alloc.rate:      288,866 MB/sec
-                 gc.alloc.rate.norm: 39817,212 B/op
-                 gc.count:           ≈ 0 counts
+# Warmup Iteration   1: 118,192 us/op
+# Warmup Iteration   2: 100,856 us/op
+# Warmup Iteration   3: 100,621 us/op
+Iteration   1: 97,134 us/op
+                 gc.alloc.rate:      1078,841 MB/sec
+                 gc.alloc.rate.norm: 109888,382 B/op
+                 gc.count:           2,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   2: 99,210 us/op
+                 gc.alloc.rate:      1056,306 MB/sec
+                 gc.alloc.rate.norm: 109891,818 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   3: 98,692 us/op
+                 gc.alloc.rate:      1060,902 MB/sec
+                 gc.alloc.rate.norm: 109898,177 B/op
+                 gc.count:           2,000 counts
+                 gc.time:            1,000 ms
 
 
 
 Result "ram.ka.ru.JMHHttpBenchmark.getUser":
-  128,845 us/op
+  98,345 ±(99.9%) 19,709 us/op [Average]
+  (min, avg, max) = (97,134, 98,345, 99,210), stdev = 1,080
+  CI (99.9%): [78,636, 118,054] (assumes normal distribution)
 
 Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate":
-  288,866 MB/sec
+  1065,350 ±(99.9%) 217,237 MB/sec [Average]
+  (min, avg, max) = (1056,306, 1065,350, 1078,841), stdev = 11,907
+  CI (99.9%): [848,113, 1282,586] (assumes normal distribution)
 
 Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate.norm":
-  39817,212 B/op
+  109892,792 ±(99.9%) 90,662 B/op [Average]
+  (min, avg, max) = (109888,382, 109892,792, 109898,177), stdev = 4,969
+  CI (99.9%): [109802,130, 109983,454] (assumes normal distribution)
 
 Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.count":
-  ≈ 0 counts
+  5,000 ±(99.9%) 0,001 counts [Sum]
+  (min, avg, max) = (1,000, 1,667, 2,000), stdev = 0,577
+  CI (99.9%): [5,000, 5,000] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.time":
+  3,000 ±(99.9%) 0,001 ms [Sum]
+  (min, avg, max) = (≈ 0, 1,000, 2,000), stdev = 1,000
+  CI (99.9%): [3,000, 3,000] (assumes normal distribution)
 
 
 # JMH version: 1.37
@@ -39,35 +67,63 @@ Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.count":
 # VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
 # VM options: <none>
 # Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
-# Warmup: 1 iterations, 100 ms each
-# Measurement: 1 iterations, 100 ms each
+# Warmup: 3 iterations, 2 s each
+# Measurement: 3 iterations, 2 s each
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
 # Benchmark: ram.ka.ru.JMHHttpBenchmark.getUser
 # Parameters: (encodePerRequest = false, format = XML)
 
-# Run progress: 12,50% complete, ETA 00:00:10
+# Run progress: 12,50% complete, ETA 00:01:36
 # Fork: 1 of 1
-# Warmup Iteration   1: 132,719 us/op
-Iteration   1: 139,545 us/op
-                 gc.alloc.rate:      266,326 MB/sec
-                 gc.alloc.rate.norm: 40033,574 B/op
-                 gc.count:           ≈ 0 counts
+# Warmup Iteration   1: 118,335 us/op
+# Warmup Iteration   2: 109,843 us/op
+# Warmup Iteration   3: 109,678 us/op
+Iteration   1: 110,822 us/op
+                 gc.alloc.rate:      1128,724 MB/sec
+                 gc.alloc.rate.norm: 131168,937 B/op
+                 gc.count:           3,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   2: 110,305 us/op
+                 gc.alloc.rate:      1134,091 MB/sec
+                 gc.alloc.rate.norm: 131178,114 B/op
+                 gc.count:           2,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   3: 109,579 us/op
+                 gc.alloc.rate:      1140,570 MB/sec
+                 gc.alloc.rate.norm: 131174,396 B/op
+                 gc.count:           3,000 counts
+                 gc.time:            3,000 ms
 
 
 
 Result "ram.ka.ru.JMHHttpBenchmark.getUser":
-  139,545 us/op
+  110,235 ±(99.9%) 11,396 us/op [Average]
+  (min, avg, max) = (109,579, 110,235, 110,822), stdev = 0,625
+  CI (99.9%): [98,839, 121,632] (assumes normal distribution)
 
 Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate":
-  266,326 MB/sec
+  1134,462 ±(99.9%) 108,222 MB/sec [Average]
+  (min, avg, max) = (1128,724, 1134,462, 1140,570), stdev = 5,932
+  CI (99.9%): [1026,240, 1242,683] (assumes normal distribution)
 
 Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate.norm":
-  40033,574 B/op
+  131173,816 ±(99.9%) 84,208 B/op [Average]
+  (min, avg, max) = (131168,937, 131173,816, 131178,114), stdev = 4,616
+  CI (99.9%): [131089,608, 131258,024] (assumes normal distribution)
 
 Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.count":
-  ≈ 0 counts
+  8,000 ±(99.9%) 0,001 counts [Sum]
+  (min, avg, max) = (2,000, 2,667, 3,000), stdev = 0,577
+  CI (99.9%): [8,000, 8,000] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.time":
+  6,000 ±(99.9%) 0,001 ms [Sum]
+  (min, avg, max) = (1,000, 2,000, 3,000), stdev = 1,000
+  CI (99.9%): [6,000, 6,000] (assumes normal distribution)
 
 
 # JMH version: 1.37
@@ -75,35 +131,63 @@ Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.count":
 # VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
 # VM options: <none>
 # Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
-# Warmup: 1 iterations, 100 ms each
-# Measurement: 1 iterations, 100 ms each
+# Warmup: 3 iterations, 2 s each
+# Measurement: 3 iterations, 2 s each
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
 # Benchmark: ram.ka.ru.JMHHttpBenchmark.getUser
 # Parameters: (encodePerRequest = false, format = Protobuf)
 
-# Run progress: 25,00% complete, ETA 00:00:08
+# Run progress: 25,00% complete, ETA 00:01:24
 # Fork: 1 of 1
-# Warmup Iteration   1: 123,736 us/op
-Iteration   1: 125,379 us/op
-                 gc.alloc.rate:      301,897 MB/sec
-                 gc.alloc.rate.norm: 40485,771 B/op
-                 gc.count:           ≈ 0 counts
+# Warmup Iteration   1: 119,915 us/op
+# Warmup Iteration   2: 99,695 us/op
+# Warmup Iteration   3: 97,632 us/op
+Iteration   1: 97,291 us/op
+                 gc.alloc.rate:      1058,229 MB/sec
+                 gc.alloc.rate.norm: 107962,470 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   2: 97,118 us/op
+                 gc.alloc.rate:      1060,131 MB/sec
+                 gc.alloc.rate.norm: 107963,936 B/op
+                 gc.count:           2,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   3: 96,778 us/op
+                 gc.alloc.rate:      1062,954 MB/sec
+                 gc.alloc.rate.norm: 107964,687 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
 
 
 
 Result "ram.ka.ru.JMHHttpBenchmark.getUser":
-  125,379 us/op
+  97,062 ±(99.9%) 4,757 us/op [Average]
+  (min, avg, max) = (96,778, 97,062, 97,291), stdev = 0,261
+  CI (99.9%): [92,306, 101,819] (assumes normal distribution)
 
 Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate":
-  301,897 MB/sec
+  1060,438 ±(99.9%) 43,369 MB/sec [Average]
+  (min, avg, max) = (1058,229, 1060,438, 1062,954), stdev = 2,377
+  CI (99.9%): [1017,069, 1103,807] (assumes normal distribution)
 
 Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate.norm":
-  40485,771 B/op
+  107963,698 ±(99.9%) 20,576 B/op [Average]
+  (min, avg, max) = (107962,470, 107963,698, 107964,687), stdev = 1,128
+  CI (99.9%): [107943,122, 107984,273] (assumes normal distribution)
 
 Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.count":
-  ≈ 0 counts
+  4,000 ±(99.9%) 0,001 counts [Sum]
+  (min, avg, max) = (1,000, 1,333, 2,000), stdev = 0,577
+  CI (99.9%): [4,000, 4,000] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.time":
+  3,000 ±(99.9%) 0,001 ms [Sum]
+  (min, avg, max) = (1,000, 1,000, 1,000), stdev = 0,001
+  CI (99.9%): [3,000, 3,000] (assumes normal distribution)
 
 
 # JMH version: 1.37
@@ -111,35 +195,63 @@ Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.count":
 # VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
 # VM options: <none>
 # Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
-# Warmup: 1 iterations, 100 ms each
-# Measurement: 1 iterations, 100 ms each
+# Warmup: 3 iterations, 2 s each
+# Measurement: 3 iterations, 2 s each
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
 # Benchmark: ram.ka.ru.JMHHttpBenchmark.getUser
 # Parameters: (encodePerRequest = false, format = FlatBuffers)
 
-# Run progress: 37,50% complete, ETA 00:00:07
+# Run progress: 37,50% complete, ETA 00:01:09
 # Fork: 1 of 1
-# Warmup Iteration   1: 127,433 us/op
-Iteration   1: 128,907 us/op
-                 gc.alloc.rate:      291,523 MB/sec
-                 gc.alloc.rate.norm: 40236,535 B/op
-                 gc.count:           ≈ 0 counts
+# Warmup Iteration   1: 119,515 us/op
+# Warmup Iteration   2: 109,961 us/op
+# Warmup Iteration   3: 108,311 us/op
+Iteration   1: 104,958 us/op
+                 gc.alloc.rate:      1171,866 MB/sec
+                 gc.alloc.rate.norm: 128977,682 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   2: 105,262 us/op
+                 gc.alloc.rate:      1168,542 MB/sec
+                 gc.alloc.rate.norm: 128982,992 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   3: 104,228 us/op
+                 gc.alloc.rate:      1179,016 MB/sec
+                 gc.alloc.rate.norm: 128983,804 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
 
 
 
 Result "ram.ka.ru.JMHHttpBenchmark.getUser":
-  128,907 us/op
+  104,816 ±(99.9%) 9,693 us/op [Average]
+  (min, avg, max) = (104,228, 104,816, 105,262), stdev = 0,531
+  CI (99.9%): [95,123, 114,509] (assumes normal distribution)
 
 Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate":
-  291,523 MB/sec
+  1173,141 ±(99.9%) 97,648 MB/sec [Average]
+  (min, avg, max) = (1168,542, 1173,141, 1179,016), stdev = 5,352
+  CI (99.9%): [1075,493, 1270,790] (assumes normal distribution)
 
 Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate.norm":
-  40236,535 B/op
+  128981,493 ±(99.9%) 60,661 B/op [Average]
+  (min, avg, max) = (128977,682, 128981,493, 128983,804), stdev = 3,325
+  CI (99.9%): [128920,832, 129042,154] (assumes normal distribution)
 
 Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.count":
-  ≈ 0 counts
+  3,000 ±(99.9%) 0,001 counts [Sum]
+  (min, avg, max) = (1,000, 1,000, 1,000), stdev = 0,001
+  CI (99.9%): [3,000, 3,000] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.time":
+  3,000 ±(99.9%) 0,001 ms [Sum]
+  (min, avg, max) = (1,000, 1,000, 1,000), stdev = 0,001
+  CI (99.9%): [3,000, 3,000] (assumes normal distribution)
 
 
 # JMH version: 1.37
@@ -147,35 +259,63 @@ Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.count":
 # VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
 # VM options: <none>
 # Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
-# Warmup: 1 iterations, 100 ms each
-# Measurement: 1 iterations, 100 ms each
+# Warmup: 3 iterations, 2 s each
+# Measurement: 3 iterations, 2 s each
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
 # Benchmark: ram.ka.ru.JMHHttpBenchmark.getUser
 # Parameters: (encodePerRequest = true, format = JSON)
 
-# Run progress: 50,00% complete, ETA 00:00:05
+# Run progress: 50,00% complete, ETA 00:00:55
 # Fork: 1 of 1
-# Warmup Iteration   1: 122,829 us/op
-Iteration   1: 124,155 us/op
-                 gc.alloc.rate:      304,236 MB/sec
-                 gc.alloc.rate.norm: 40502,890 B/op
-                 gc.count:           ≈ 0 counts
+# Warmup Iteration   1: 149,381 us/op
+# Warmup Iteration   2: 132,021 us/op
+# Warmup Iteration   3: 130,152 us/op
+Iteration   1: 132,209 us/op
+                 gc.alloc.rate:      1269,247 MB/sec
+                 gc.alloc.rate.norm: 175964,339 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   2: 131,077 us/op
+                 gc.alloc.rate:      1280,240 MB/sec
+                 gc.alloc.rate.norm: 175971,399 B/op
+                 gc.count:           2,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   3: 132,196 us/op
+                 gc.alloc.rate:      1268,309 MB/sec
+                 gc.alloc.rate.norm: 175977,079 B/op
+                 gc.count:           2,000 counts
+                 gc.time:            1,000 ms
 
 
 
 Result "ram.ka.ru.JMHHttpBenchmark.getUser":
-  124,155 us/op
+  131,827 ±(99.9%) 11,856 us/op [Average]
+  (min, avg, max) = (131,077, 131,827, 132,209), stdev = 0,650
+  CI (99.9%): [119,971, 143,683] (assumes normal distribution)
 
 Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate":
-  304,236 MB/sec
+  1272,599 ±(99.9%) 121,028 MB/sec [Average]
+  (min, avg, max) = (1268,309, 1272,599, 1280,240), stdev = 6,634
+  CI (99.9%): [1151,571, 1393,627] (assumes normal distribution)
 
 Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate.norm":
-  40502,890 B/op
+  175970,939 ±(99.9%) 116,436 B/op [Average]
+  (min, avg, max) = (175964,339, 175970,939, 175977,079), stdev = 6,382
+  CI (99.9%): [175854,503, 176087,375] (assumes normal distribution)
 
 Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.count":
-  ≈ 0 counts
+  5,000 ±(99.9%) 0,001 counts [Sum]
+  (min, avg, max) = (1,000, 1,667, 2,000), stdev = 0,577
+  CI (99.9%): [5,000, 5,000] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.time":
+  2,000 ±(99.9%) 0,001 ms [Sum]
+  (min, avg, max) = (≈ 0, 0,667, 1,000), stdev = 0,577
+  CI (99.9%): [2,000, 2,000] (assumes normal distribution)
 
 
 # JMH version: 1.37
@@ -183,35 +323,63 @@ Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.count":
 # VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
 # VM options: <none>
 # Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
-# Warmup: 1 iterations, 100 ms each
-# Measurement: 1 iterations, 100 ms each
+# Warmup: 3 iterations, 2 s each
+# Measurement: 3 iterations, 2 s each
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
 # Benchmark: ram.ka.ru.JMHHttpBenchmark.getUser
 # Parameters: (encodePerRequest = true, format = XML)
 
-# Run progress: 62,50% complete, ETA 00:00:03
+# Run progress: 62,50% complete, ETA 00:00:41
 # Fork: 1 of 1
-# Warmup Iteration   1: 128,108 us/op
-Iteration   1: 127,285 us/op
-                 gc.alloc.rate:      301,643 MB/sec
-                 gc.alloc.rate.norm: 41291,050 B/op
-                 gc.count:           ≈ 0 counts
+# Warmup Iteration   1: 178,000 us/op
+# Warmup Iteration   2: 165,701 us/op
+# Warmup Iteration   3: 165,472 us/op
+Iteration   1: 164,941 us/op
+                 gc.alloc.rate:      1252,194 MB/sec
+                 gc.alloc.rate.norm: 216579,576 B/op
+                 gc.count:           3,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   2: 165,603 us/op
+                 gc.alloc.rate:      1247,221 MB/sec
+                 gc.alloc.rate.norm: 216584,604 B/op
+                 gc.count:           2,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   3: 165,611 us/op
+                 gc.alloc.rate:      1245,982 MB/sec
+                 gc.alloc.rate.norm: 216582,641 B/op
+                 gc.count:           3,000 counts
+                 gc.time:            1,000 ms
 
 
 
 Result "ram.ka.ru.JMHHttpBenchmark.getUser":
-  127,285 us/op
+  165,385 ±(99.9%) 7,015 us/op [Average]
+  (min, avg, max) = (164,941, 165,385, 165,611), stdev = 0,385
+  CI (99.9%): [158,370, 172,400] (assumes normal distribution)
 
 Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate":
-  301,643 MB/sec
+  1248,465 ±(99.9%) 59,976 MB/sec [Average]
+  (min, avg, max) = (1245,982, 1248,465, 1252,194), stdev = 3,288
+  CI (99.9%): [1188,489, 1308,442] (assumes normal distribution)
 
 Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate.norm":
-  41291,050 B/op
+  216582,274 ±(99.9%) 46,228 B/op [Average]
+  (min, avg, max) = (216579,576, 216582,274, 216584,604), stdev = 2,534
+  CI (99.9%): [216536,046, 216628,501] (assumes normal distribution)
 
 Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.count":
-  ≈ 0 counts
+  8,000 ±(99.9%) 0,001 counts [Sum]
+  (min, avg, max) = (2,000, 2,667, 3,000), stdev = 0,577
+  CI (99.9%): [8,000, 8,000] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.time":
+  5,000 ±(99.9%) 0,001 ms [Sum]
+  (min, avg, max) = (1,000, 1,667, 2,000), stdev = 0,577
+  CI (99.9%): [5,000, 5,000] (assumes normal distribution)
 
 
 # JMH version: 1.37
@@ -219,35 +387,63 @@ Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.count":
 # VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
 # VM options: <none>
 # Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
-# Warmup: 1 iterations, 100 ms each
-# Measurement: 1 iterations, 100 ms each
+# Warmup: 3 iterations, 2 s each
+# Measurement: 3 iterations, 2 s each
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
 # Benchmark: ram.ka.ru.JMHHttpBenchmark.getUser
 # Parameters: (encodePerRequest = true, format = Protobuf)
 
-# Run progress: 75,00% complete, ETA 00:00:02
+# Run progress: 75,00% complete, ETA 00:00:27
 # Fork: 1 of 1
-# Warmup Iteration   1: 119,075 us/op
-Iteration   1: 126,238 us/op
-                 gc.alloc.rate:      295,286 MB/sec
-                 gc.alloc.rate.norm: 39900,040 B/op
-                 gc.count:           ≈ 0 counts
+# Warmup Iteration   1: 144,543 us/op
+# Warmup Iteration   2: 132,485 us/op
+# Warmup Iteration   3: 127,411 us/op
+Iteration   1: 126,730 us/op
+                 gc.alloc.rate:      1074,825 MB/sec
+                 gc.alloc.rate.norm: 142835,079 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
+
+Iteration   2: 127,906 us/op
+                 gc.alloc.rate:      1064,964 MB/sec
+                 gc.alloc.rate.norm: 142837,939 B/op
+                 gc.count:           2,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   3: 129,457 us/op
+                 gc.alloc.rate:      1051,320 MB/sec
+                 gc.alloc.rate.norm: 142839,239 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            ≈ 0 ms
 
 
 
 Result "ram.ka.ru.JMHHttpBenchmark.getUser":
-  126,238 us/op
+  128,031 ±(99.9%) 24,958 us/op [Average]
+  (min, avg, max) = (126,730, 128,031, 129,457), stdev = 1,368
+  CI (99.9%): [103,074, 152,989] (assumes normal distribution)
 
 Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate":
-  295,286 MB/sec
+  1063,703 ±(99.9%) 215,332 MB/sec [Average]
+  (min, avg, max) = (1051,320, 1063,703, 1074,825), stdev = 11,803
+  CI (99.9%): [848,371, 1279,035] (assumes normal distribution)
 
 Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate.norm":
-  39900,040 B/op
+  142837,419 ±(99.9%) 38,828 B/op [Average]
+  (min, avg, max) = (142835,079, 142837,419, 142839,239), stdev = 2,128
+  CI (99.9%): [142798,591, 142876,247] (assumes normal distribution)
 
 Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.count":
-  ≈ 0 counts
+  4,000 ±(99.9%) 0,001 counts [Sum]
+  (min, avg, max) = (1,000, 1,333, 2,000), stdev = 0,577
+  CI (99.9%): [4,000, 4,000] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.time":
+  2,000 ±(99.9%) 0,001 ms [Sum]
+  (min, avg, max) = (≈ 0, 0,667, 2,000), stdev = 1,155
+  CI (99.9%): [2,000, 2,000] (assumes normal distribution)
 
 
 # JMH version: 1.37
@@ -255,38 +451,66 @@ Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.count":
 # VM invoker: /Users/kuzaevrr/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home/bin/java
 # VM options: <none>
 # Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
-# Warmup: 1 iterations, 100 ms each
-# Measurement: 1 iterations, 100 ms each
+# Warmup: 3 iterations, 2 s each
+# Measurement: 3 iterations, 2 s each
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
 # Benchmark: ram.ka.ru.JMHHttpBenchmark.getUser
 # Parameters: (encodePerRequest = true, format = FlatBuffers)
 
-# Run progress: 87,50% complete, ETA 00:00:01
+# Run progress: 87,50% complete, ETA 00:00:13
 # Fork: 1 of 1
-# Warmup Iteration   1: 123,096 us/op
-Iteration   1: 127,738 us/op
-                 gc.alloc.rate:      301,142 MB/sec
-                 gc.alloc.rate.norm: 41368,162 B/op
-                 gc.count:           ≈ 0 counts
+# Warmup Iteration   1: 155,003 us/op
+# Warmup Iteration   2: 142,832 us/op
+# Warmup Iteration   3: 141,920 us/op
+Iteration   1: 141,290 us/op
+                 gc.alloc.rate:      2084,998 MB/sec
+                 gc.alloc.rate.norm: 308909,889 B/op
+                 gc.count:           2,000 counts
+                 gc.time:            2,000 ms
+
+Iteration   2: 143,920 us/op
+                 gc.alloc.rate:      2046,955 MB/sec
+                 gc.alloc.rate.norm: 308921,074 B/op
+                 gc.count:           3,000 counts
+                 gc.time:            4,000 ms
+
+Iteration   3: 143,417 us/op
+                 gc.alloc.rate:      2052,215 MB/sec
+                 gc.alloc.rate.norm: 308917,126 B/op
+                 gc.count:           2,000 counts
+                 gc.time:            2,000 ms
 
 
 
 Result "ram.ka.ru.JMHHttpBenchmark.getUser":
-  127,738 us/op
+  142,876 ±(99.9%) 25,474 us/op [Average]
+  (min, avg, max) = (141,290, 142,876, 143,920), stdev = 1,396
+  CI (99.9%): [117,402, 168,349] (assumes normal distribution)
 
 Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate":
-  301,142 MB/sec
+  2061,389 ±(99.9%) 376,071 MB/sec [Average]
+  (min, avg, max) = (2046,955, 2061,389, 2084,998), stdev = 20,614
+  CI (99.9%): [1685,319, 2437,460] (assumes normal distribution)
 
 Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.alloc.rate.norm":
-  41368,162 B/op
+  308916,030 ±(99.9%) 103,492 B/op [Average]
+  (min, avg, max) = (308909,889, 308916,030, 308921,074), stdev = 5,673
+  CI (99.9%): [308812,538, 309019,522] (assumes normal distribution)
 
 Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.count":
-  ≈ 0 counts
+  7,000 ±(99.9%) 0,001 counts [Sum]
+  (min, avg, max) = (2,000, 2,333, 3,000), stdev = 0,577
+  CI (99.9%): [7,000, 7,000] (assumes normal distribution)
+
+Secondary result "ram.ka.ru.JMHHttpBenchmark.getUser:gc.time":
+  8,000 ±(99.9%) 0,001 ms [Sum]
+  (min, avg, max) = (2,000, 2,667, 4,000), stdev = 1,155
+  CI (99.9%): [8,000, 8,000] (assumes normal distribution)
 
 
-# Run complete. Total time: 00:00:10
+# Run complete. Total time: 00:01:51
 
 REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
 why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
@@ -300,36 +524,44 @@ works, and factor in a small probability of new VM bugs. Additionally, while com
 different JVMs are already problematic, the performance difference caused by different Blackhole
 modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
 
-Benchmark                                    (encodePerRequest)     (format)  Mode  Cnt      Score   Error   Units
-JMHHttpBenchmark.getUser                                  false         JSON  avgt         128,845           us/op
-JMHHttpBenchmark.getUser:gc.alloc.rate                    false         JSON  avgt         288,866          MB/sec
-JMHHttpBenchmark.getUser:gc.alloc.rate.norm               false         JSON  avgt       39817,212            B/op
-JMHHttpBenchmark.getUser:gc.count                         false         JSON  avgt             ≈ 0          counts
-JMHHttpBenchmark.getUser                                  false          XML  avgt         139,545           us/op
-JMHHttpBenchmark.getUser:gc.alloc.rate                    false          XML  avgt         266,326          MB/sec
-JMHHttpBenchmark.getUser:gc.alloc.rate.norm               false          XML  avgt       40033,574            B/op
-JMHHttpBenchmark.getUser:gc.count                         false          XML  avgt             ≈ 0          counts
-JMHHttpBenchmark.getUser                                  false     Protobuf  avgt         125,379           us/op
-JMHHttpBenchmark.getUser:gc.alloc.rate                    false     Protobuf  avgt         301,897          MB/sec
-JMHHttpBenchmark.getUser:gc.alloc.rate.norm               false     Protobuf  avgt       40485,771            B/op
-JMHHttpBenchmark.getUser:gc.count                         false     Protobuf  avgt             ≈ 0          counts
-JMHHttpBenchmark.getUser                                  false  FlatBuffers  avgt         128,907           us/op
-JMHHttpBenchmark.getUser:gc.alloc.rate                    false  FlatBuffers  avgt         291,523          MB/sec
-JMHHttpBenchmark.getUser:gc.alloc.rate.norm               false  FlatBuffers  avgt       40236,535            B/op
-JMHHttpBenchmark.getUser:gc.count                         false  FlatBuffers  avgt             ≈ 0          counts
-JMHHttpBenchmark.getUser                                   true         JSON  avgt         124,155           us/op
-JMHHttpBenchmark.getUser:gc.alloc.rate                     true         JSON  avgt         304,236          MB/sec
-JMHHttpBenchmark.getUser:gc.alloc.rate.norm                true         JSON  avgt       40502,890            B/op
-JMHHttpBenchmark.getUser:gc.count                          true         JSON  avgt             ≈ 0          counts
-JMHHttpBenchmark.getUser                                   true          XML  avgt         127,285           us/op
-JMHHttpBenchmark.getUser:gc.alloc.rate                     true          XML  avgt         301,643          MB/sec
-JMHHttpBenchmark.getUser:gc.alloc.rate.norm                true          XML  avgt       41291,050            B/op
-JMHHttpBenchmark.getUser:gc.count                          true          XML  avgt             ≈ 0          counts
-JMHHttpBenchmark.getUser                                   true     Protobuf  avgt         126,238           us/op
-JMHHttpBenchmark.getUser:gc.alloc.rate                     true     Protobuf  avgt         295,286          MB/sec
-JMHHttpBenchmark.getUser:gc.alloc.rate.norm                true     Protobuf  avgt       39900,040            B/op
-JMHHttpBenchmark.getUser:gc.count                          true     Protobuf  avgt             ≈ 0          counts
-JMHHttpBenchmark.getUser                                   true  FlatBuffers  avgt         127,738           us/op
-JMHHttpBenchmark.getUser:gc.alloc.rate                     true  FlatBuffers  avgt         301,142          MB/sec
-JMHHttpBenchmark.getUser:gc.alloc.rate.norm                true  FlatBuffers  avgt       41368,162            B/op
-JMHHttpBenchmark.getUser:gc.count                          true  FlatBuffers  avgt             ≈ 0          counts
+Benchmark                                    (encodePerRequest)     (format)  Mode  Cnt       Score     Error   Units
+JMHHttpBenchmark.getUser                                  false         JSON  avgt    3      98,345 ±  19,709   us/op
+JMHHttpBenchmark.getUser:gc.alloc.rate                    false         JSON  avgt    3    1065,350 ± 217,237  MB/sec
+JMHHttpBenchmark.getUser:gc.alloc.rate.norm               false         JSON  avgt    3  109892,792 ±  90,662    B/op
+JMHHttpBenchmark.getUser:gc.count                         false         JSON  avgt    3       5,000            counts
+JMHHttpBenchmark.getUser:gc.time                          false         JSON  avgt    3       3,000                ms
+JMHHttpBenchmark.getUser                                  false          XML  avgt    3     110,235 ±  11,396   us/op
+JMHHttpBenchmark.getUser:gc.alloc.rate                    false          XML  avgt    3    1134,462 ± 108,222  MB/sec
+JMHHttpBenchmark.getUser:gc.alloc.rate.norm               false          XML  avgt    3  131173,816 ±  84,208    B/op
+JMHHttpBenchmark.getUser:gc.count                         false          XML  avgt    3       8,000            counts
+JMHHttpBenchmark.getUser:gc.time                          false          XML  avgt    3       6,000                ms
+JMHHttpBenchmark.getUser                                  false     Protobuf  avgt    3      97,062 ±   4,757   us/op
+JMHHttpBenchmark.getUser:gc.alloc.rate                    false     Protobuf  avgt    3    1060,438 ±  43,369  MB/sec
+JMHHttpBenchmark.getUser:gc.alloc.rate.norm               false     Protobuf  avgt    3  107963,698 ±  20,576    B/op
+JMHHttpBenchmark.getUser:gc.count                         false     Protobuf  avgt    3       4,000            counts
+JMHHttpBenchmark.getUser:gc.time                          false     Protobuf  avgt    3       3,000                ms
+JMHHttpBenchmark.getUser                                  false  FlatBuffers  avgt    3     104,816 ±   9,693   us/op
+JMHHttpBenchmark.getUser:gc.alloc.rate                    false  FlatBuffers  avgt    3    1173,141 ±  97,648  MB/sec
+JMHHttpBenchmark.getUser:gc.alloc.rate.norm               false  FlatBuffers  avgt    3  128981,493 ±  60,661    B/op
+JMHHttpBenchmark.getUser:gc.count                         false  FlatBuffers  avgt    3       3,000            counts
+JMHHttpBenchmark.getUser:gc.time                          false  FlatBuffers  avgt    3       3,000                ms
+JMHHttpBenchmark.getUser                                   true         JSON  avgt    3     131,827 ±  11,856   us/op
+JMHHttpBenchmark.getUser:gc.alloc.rate                     true         JSON  avgt    3    1272,599 ± 121,028  MB/sec
+JMHHttpBenchmark.getUser:gc.alloc.rate.norm                true         JSON  avgt    3  175970,939 ± 116,436    B/op
+JMHHttpBenchmark.getUser:gc.count                          true         JSON  avgt    3       5,000            counts
+JMHHttpBenchmark.getUser:gc.time                           true         JSON  avgt    3       2,000                ms
+JMHHttpBenchmark.getUser                                   true          XML  avgt    3     165,385 ±   7,015   us/op
+JMHHttpBenchmark.getUser:gc.alloc.rate                     true          XML  avgt    3    1248,465 ±  59,976  MB/sec
+JMHHttpBenchmark.getUser:gc.alloc.rate.norm                true          XML  avgt    3  216582,274 ±  46,228    B/op
+JMHHttpBenchmark.getUser:gc.count                          true          XML  avgt    3       8,000            counts
+JMHHttpBenchmark.getUser:gc.time                           true          XML  avgt    3       5,000                ms
+JMHHttpBenchmark.getUser                                   true     Protobuf  avgt    3     128,031 ±  24,958   us/op
+JMHHttpBenchmark.getUser:gc.alloc.rate                     true     Protobuf  avgt    3    1063,703 ± 215,332  MB/sec
+JMHHttpBenchmark.getUser:gc.alloc.rate.norm                true     Protobuf  avgt    3  142837,419 ±  38,828    B/op
+JMHHttpBenchmark.getUser:gc.count                          true     Protobuf  avgt    3       4,000            counts
+JMHHttpBenchmark.getUser:gc.time                           true     Protobuf  avgt    3       2,000                ms
+JMHHttpBenchmark.getUser                                   true  FlatBuffers  avgt    3     142,876 ±  25,474   us/op
+JMHHttpBenchmark.getUser:gc.alloc.rate                     true  FlatBuffers  avgt    3    2061,389 ± 376,071  MB/sec
+JMHHttpBenchmark.getUser:gc.alloc.rate.norm                true  FlatBuffers  avgt    3  308916,030 ± 103,492    B/op
+JMHHttpBenchmark.getUser:gc.count                          true  FlatBuffers  avgt    3       7,000            counts
+JMHHttpBenchmark.getUser:gc.time                           true  FlatBuffers  avgt    3       8,000                ms

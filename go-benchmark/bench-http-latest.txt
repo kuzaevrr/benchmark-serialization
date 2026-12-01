@@ -2,29 +2,29 @@ goos: darwin
 goarch: arm64
 pkg: go-benchmark
 cpu: Apple M5 Pro
-BenchmarkHTTP/JSON/Preencoded-18         	   40442	     57446 ns/op	       115.0 payload-B	    7368 B/op	      79 allocs/op
-BenchmarkHTTP/JSON/Preencoded-18         	   42720	     54574 ns/op	       115.0 payload-B	    7365 B/op	      79 allocs/op
-BenchmarkHTTP/JSON/Preencoded-18         	   42674	     54544 ns/op	       115.0 payload-B	    7365 B/op	      79 allocs/op
-BenchmarkHTTP/JSON/EncodePerRequest-18   	   44786	     53858 ns/op	       115.0 payload-B	    7513 B/op	      80 allocs/op
-BenchmarkHTTP/JSON/EncodePerRequest-18   	   42411	     57031 ns/op	       115.0 payload-B	    7515 B/op	      80 allocs/op
-BenchmarkHTTP/JSON/EncodePerRequest-18   	   44583	     54405 ns/op	       115.0 payload-B	    7512 B/op	      80 allocs/op
-BenchmarkHTTP/XML/Preencoded-18          	   42146	     55392 ns/op	       158.0 payload-B	    7363 B/op	      79 allocs/op
-BenchmarkHTTP/XML/Preencoded-18          	   46242	     52739 ns/op	       158.0 payload-B	    7359 B/op	      79 allocs/op
-BenchmarkHTTP/XML/Preencoded-18          	   45300	     54194 ns/op	       158.0 payload-B	    7362 B/op	      79 allocs/op
-BenchmarkHTTP/XML/EncodePerRequest-18    	   43671	     54879 ns/op	       158.0 payload-B	   12094 B/op	      89 allocs/op
-BenchmarkHTTP/XML/EncodePerRequest-18    	   43422	     55404 ns/op	       158.0 payload-B	   12092 B/op	      89 allocs/op
-BenchmarkHTTP/XML/EncodePerRequest-18    	   36200	     73016 ns/op	       158.0 payload-B	   12106 B/op	      89 allocs/op
-BenchmarkHTTP/Protobuf/Preencoded-18     	   43470	     54866 ns/op	        77.00 payload-B	    7366 B/op	      79 allocs/op
-BenchmarkHTTP/Protobuf/Preencoded-18     	   44058	     54479 ns/op	        77.00 payload-B	    7366 B/op	      79 allocs/op
-BenchmarkHTTP/Protobuf/Preencoded-18     	   44140	     55570 ns/op	        77.00 payload-B	    7365 B/op	      79 allocs/op
-BenchmarkHTTP/Protobuf/EncodePerRequest-18         	   44392	     54442 ns/op	        77.00 payload-B	    7448 B/op	      80 allocs/op
-BenchmarkHTTP/Protobuf/EncodePerRequest-18         	   43659	     56733 ns/op	        77.00 payload-B	    7450 B/op	      80 allocs/op
-BenchmarkHTTP/Protobuf/EncodePerRequest-18         	   41205	     54411 ns/op	        77.00 payload-B	    7443 B/op	      80 allocs/op
-BenchmarkHTTP/FlatBuffers/Preencoded-18            	   46612	     51204 ns/op	       160.0 payload-B	    7301 B/op	      79 allocs/op
-BenchmarkHTTP/FlatBuffers/Preencoded-18            	   44443	     51882 ns/op	       160.0 payload-B	    7303 B/op	      79 allocs/op
-BenchmarkHTTP/FlatBuffers/Preencoded-18            	   46599	     52597 ns/op	       160.0 payload-B	    7303 B/op	      79 allocs/op
-BenchmarkHTTP/FlatBuffers/EncodePerRequest-18      	   46702	     57118 ns/op	       160.0 payload-B	    8411 B/op	      82 allocs/op
-BenchmarkHTTP/FlatBuffers/EncodePerRequest-18      	   41521	     55904 ns/op	       160.0 payload-B	    8412 B/op	      82 allocs/op
-BenchmarkHTTP/FlatBuffers/EncodePerRequest-18      	   45765	     51727 ns/op	       160.0 payload-B	    8410 B/op	      82 allocs/op
+BenchmarkHTTP/JSON/Preencoded-18         	   34303	     69365 ns/op	     35922 payload-B	  160672 B/op	      93 allocs/op
+BenchmarkHTTP/JSON/Preencoded-18         	   34968	     68751 ns/op	     35922 payload-B	  160671 B/op	      93 allocs/op
+BenchmarkHTTP/JSON/Preencoded-18         	   32347	     70505 ns/op	     35922 payload-B	  160672 B/op	      93 allocs/op
+BenchmarkHTTP/JSON/EncodePerRequest-18   	   25149	     94248 ns/op	     35922 payload-B	  202400 B/op	      94 allocs/op
+BenchmarkHTTP/JSON/EncodePerRequest-18   	   25562	     93406 ns/op	     35922 payload-B	  202418 B/op	      94 allocs/op
+BenchmarkHTTP/JSON/EncodePerRequest-18   	   25942	     94658 ns/op	     35922 payload-B	  202339 B/op	      94 allocs/op
+BenchmarkHTTP/XML/Preencoded-18          	   32268	     73262 ns/op	     46175 payload-B	  218015 B/op	      94 allocs/op
+BenchmarkHTTP/XML/Preencoded-18          	   32724	     73901 ns/op	     46175 payload-B	  218016 B/op	      94 allocs/op
+BenchmarkHTTP/XML/Preencoded-18          	   31882	     73486 ns/op	     46175 payload-B	  218017 B/op	      94 allocs/op
+BenchmarkHTTP/XML/EncodePerRequest-18    	   10000	    200704 ns/op	     46175 payload-B	  349518 B/op	     108 allocs/op
+BenchmarkHTTP/XML/EncodePerRequest-18    	   10000	    208238 ns/op	     46175 payload-B	  349518 B/op	     108 allocs/op
+BenchmarkHTTP/XML/EncodePerRequest-18    	   10000	    202986 ns/op	     46175 payload-B	  349517 B/op	     108 allocs/op
+BenchmarkHTTP/Protobuf/Preencoded-18     	   34752	     68821 ns/op	     34863 payload-B	  160670 B/op	      93 allocs/op
+BenchmarkHTTP/Protobuf/Preencoded-18     	   33246	     70143 ns/op	     34863 payload-B	  160669 B/op	      93 allocs/op
+BenchmarkHTTP/Protobuf/Preencoded-18     	   34914	     68586 ns/op	     34863 payload-B	  160671 B/op	      93 allocs/op
+BenchmarkHTTP/Protobuf/EncodePerRequest-18         	   31683	     75464 ns/op	     34863 payload-B	  201634 B/op	      94 allocs/op
+BenchmarkHTTP/Protobuf/EncodePerRequest-18         	   30576	     77360 ns/op	     34863 payload-B	  201634 B/op	      94 allocs/op
+BenchmarkHTTP/Protobuf/EncodePerRequest-18         	   31939	     75803 ns/op	     34863 payload-B	  201634 B/op	      94 allocs/op
+BenchmarkHTTP/FlatBuffers/Preencoded-18            	   33121	     72955 ns/op	     45160 payload-B	  218015 B/op	      94 allocs/op
+BenchmarkHTTP/FlatBuffers/Preencoded-18            	   32778	     72339 ns/op	     45160 payload-B	  218012 B/op	      94 allocs/op
+BenchmarkHTTP/FlatBuffers/Preencoded-18            	   33661	     71387 ns/op	     45160 payload-B	  218014 B/op	      94 allocs/op
+BenchmarkHTTP/FlatBuffers/EncodePerRequest-18      	   23889	     98891 ns/op	     45160 payload-B	  449020 B/op	     110 allocs/op
+BenchmarkHTTP/FlatBuffers/EncodePerRequest-18      	   24516	     97736 ns/op	     45160 payload-B	  449020 B/op	     110 allocs/op
+BenchmarkHTTP/FlatBuffers/EncodePerRequest-18      	   24388	    101653 ns/op	     45160 payload-B	  449020 B/op	     110 allocs/op
 PASS
-ok  	go-benchmark	63.741s
+ok  	go-benchmark	71.626s
